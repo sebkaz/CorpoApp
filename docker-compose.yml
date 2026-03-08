@@ -2,6 +2,7 @@ services:
   # 1. Baza danych (MySQL)
   db:
     image: mysql:8.0
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: cms_db
@@ -15,6 +16,7 @@ services:
   # 2. phpMyAdmin (do podglądu dla studentów pod localhost:8080)
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
+    platform: linux/amd64
     ports:
       - "8080:80"
     environment:
