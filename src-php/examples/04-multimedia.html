@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 4 — Multimedia i Web Storage</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #333; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #1e40af; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+        .card { background: white; border-radius: 12px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .card h2 { color: #1e40af; margin-bottom: 16px; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 3px; font-size: 0.85em; color: #7c3aed; }
+
+        video, audio { width: 100%; border-radius: 8px; margin: 12px 0; }
+        canvas { border: 2px solid #e2e8f0; border-radius: 8px; display: block; margin: 12px 0; cursor: crosshair; }
+        
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+        .controls button {
+            padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer;
+            font-size: 0.9rem; font-weight: 600; transition: opacity 0.2s;
+        }
+        .controls button:hover { opacity: 0.8; }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-danger  { background: #ef4444; color: white; }
+        .btn-success { background: #10b981; color: white; }
+
+        .storage-demo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+        .storage-demo input { padding: 10px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; flex: 1; min-width: 200px; }
+        #storage-output { background: #f1f5f9; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap; min-height: 60px; margin: 12px 0; }
+
+        .theme-toggle { display: flex; gap: 12px; margin: 12px 0; }
+        .theme-toggle button { padding: 10px 20px; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; font-size: 0.9rem; background: white; }
+        .theme-toggle button.active { border-color: #1e40af; background: #eff6ff; font-weight: 600; }
+
+        .info-box { background: #e8f4fd; border-left: 4px solid #0066cc; padding: 16px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ćwiczenie 4: Multimedia i Web Storage</h1>
+        <p class="subtitle">Audio, video, canvas, localStorage — bez zewnętrznych bibliotek</p>
+
+        <!-- ===== VIDEO ===== -->
+        <div class="card">
+            <h2>🎬 Element &lt;video&gt;</h2>
+            <p>Przeglądarka daje pełny odtwarzacz za darmo. Atrybut <code>poster</code> wyświetla miniaturę.</p>
+            <video controls poster="https://picsum.photos/640/360?grayscale">
+                <!-- Prawdziwy film — darmowy z archive.org -->
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Twoja przeglądarka nie wspiera elementu video.
+            </video>
+            <p style="color: #64748b; font-size: 0.85rem;">Atrybuty: <code>controls</code>, <code>autoplay</code>, <code>muted</code>, <code>loop</code>, <code>poster</code>, <code>width</code></p>
+        </div>
+
+        <!-- ===== AUDIO ===== -->
+        <div class="card">
+            <h2>🎵 Element &lt;audio&gt;</h2>
+            <audio controls>
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                Twoja przeglądarka nie wspiera elementu audio.
+            </audio>
+            <p style="color: #64748b; font-size: 0.85rem; margin-top: 8px;">Wiele elementów <code>&lt;source&gt;</code> → przeglądarka wybierze pierwszy obsługiwany format.</p>
+        </div>
+
+        <!-- ===== CANVAS ===== -->
+        <div class="card">
+            <h2>🎨 Element &lt;canvas&gt; — rysowanie</h2>
+            <p>Canvas to "płótno" do rysowania z poziomu JavaScriptu. Kliknij i rysuj myszką:</p>
+            <canvas id="myCanvas" width="760" height="300"></canvas>
+            <div class="controls">
+                <button class="btn-primary" onclick="canvasColor='#1e40af'">🔵 Niebieski</button>
+                <button class="btn-danger" onclick="canvasColor='#ef4444'">🔴 Czerwony</button>
+                <button class="btn-success" onclick="canvasColor='#10b981'">🟢 Zielony</button>
+                <button style="background:#e2e8f0;" onclick="clearCanvas()">🗑️ Wyczyść</button>
+            </div>
+        </div>
+
+        <!-- ===== LOCAL STORAGE ===== -->
+        <div class="card">
+            <h2>💾 Web Storage — localStorage</h2>
+            <p>Dane zapisane w <code>localStorage</code> przetrwają zamknięcie przeglądarki. Wpisz coś, odśwież stronę — dane zostaną.</p>
+            
+            <div class="storage-demo">
+                <input type="text" id="storage-key" placeholder="Klucz (np. imie)">
+                <input type="text" id="storage-value" placeholder="Wartość (np. Jan)">
+                <button class="btn-primary controls" onclick="saveToStorage()">Zapisz</button>
+                <button class="btn-danger controls" onclick="clearStorage()">Wyczyść wszystko</button>
+            </div>
+            <div id="storage-output">Brak danych w localStorage</div>
+        </div>
+
+        <!-- ===== THEME SWITCHER ===== -->
+        <div class="card">
+            <h2>🌓 Praktyka: Przełącznik motywu z localStorage</h2>
+            <p>Kliknij motyw — zostanie zapamiętany. Odśwież stronę — motyw się nie zmieni.</p>
+            <div class="theme-toggle">
+                <button onclick="setTheme('light')" id="btn-light">☀️ Jasny</button>
+                <button onclick="setTheme('dark')" id="btn-dark">🌙 Ciemny</button>
+                <button onclick="setTheme('blue')" id="btn-blue">🔵 Niebieski</button>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>Zadanie:</strong>
+            <ol style="margin-top: 8px; padding-left: 20px;">
+                <li>Dodaj na canvas rysowanie prostokątów zamiast linii (użyj <code>ctx.fillRect()</code>)</li>
+                <li>Zapisz zawartość canvas do localStorage jako base64: <code>canvas.toDataURL()</code></li>
+                <li>Stwórz formularz "Notatki" — treść zapisywana w localStorage, ładowana po odświeżeniu</li>
+            </ol>
+        </div>
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+
+    <script>
+    // ===== CANVAS =====
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let canvasColor = '#1e40af';
+
+    canvas.addEventListener('mousedown', (e) => { drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); });
+    canvas.addEventListener('mousemove', (e) => {
+        if (!drawing) return;
+        ctx.lineTo(e.offsetX, e.offsetY);
+        ctx.strokeStyle = canvasColor;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+    });
+    canvas.addEventListener('mouseup', () => drawing = false);
+    canvas.addEventListener('mouseleave', () => drawing = false);
+
+    function clearCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // ===== LOCAL STORAGE DEMO =====
+    function saveToStorage() {
+        const key = document.getElementById('storage-key').value.trim();
+        const val = document.getElementById('storage-value').value.trim();
+        if (key && val) {
+            localStorage.setItem(key, val);
+            displayStorage();
+        }
+    }
+    function clearStorage() {
+        localStorage.clear();
+        displayStorage();
+    }
+    function displayStorage() {
+        const output = document.getElementById('storage-output');
+        if (localStorage.length === 0) {
+            output.textContent = 'Brak danych w localStorage';
+            return;
+        }
+        let text = '';
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            text += `"${key}" → "${localStorage.getItem(key)}"\n`;
+        }
+        output.textContent = text;
+    }
+    displayStorage(); // Wyświetl dane przy ładowaniu strony
+
+    // ===== THEME SWITCHER =====
+    function setTheme(theme) {
+        localStorage.setItem('motyw', theme);
+        applyTheme(theme);
+    }
+    function applyTheme(theme) {
+        document.body.style.background = { light: '#f8fafc', dark: '#1e293b', blue: '#0f172a' }[theme] || '#f8fafc';
+        document.body.style.color = theme === 'light' ? '#333' : '#e2e8f0';
+        document.querySelectorAll('.theme-toggle button').forEach(b => b.classList.remove('active'));
+        const btn = document.getElementById('btn-' + theme);
+        if (btn) btn.classList.add('active');
+    }
+    // Załaduj zapisany motyw
+    const savedTheme = localStorage.getItem('motyw');
+    if (savedTheme) applyTheme(savedTheme);
+    </script>
+</body>
+</html>

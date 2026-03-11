@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wykład 3 — Ćwiczenia HTML5 i CSS</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        .badge {
+            display: inline-block;
+            background: #0ea5e9;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 24px;
+            border-left: 4px solid #0ea5e9;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(14, 165, 233, 0.15);
+        }
+        .card h3 {
+            color: #f1f5f9;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        .card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .card .num {
+            display: inline-block;
+            background: #0ea5e9;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 40px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #334155;
+        }
+        .card.css-card { border-left-color: #8b5cf6; }
+        .card.css-card .num { background: #8b5cf6; }
+        .card.full-card { border-left-color: #10b981; }
+        .card.full-card .num { background: #10b981; }
+        .info {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+        .info code {
+            background: #334155;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #0ea5e9;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">Wykład 3</div>
+        <h1>HTML5 i CSS — Ćwiczenia</h1>
+        <p class="subtitle">Projektowanie aplikacji internetowych i korporacyjnych — WAT</p>
+
+        <div class="info">
+            📁 Pliki znajdują się w katalogu <code>public/examples/</code>.
+            Otwórz dowolny plik w edytorze i śledź zmiany na <code>localhost:8000/examples/...</code>
+        </div>
+
+        <p class="section-title">HTML5 — Struktura i semantyka</p>
+        <div class="grid">
+            <a href="examples/01-szkielet.html" class="card">
+                <span class="num">1</span>
+                <h3>Szkielet dokumentu HTML5</h3>
+                <p>DOCTYPE, meta charset, viewport, head vs body — minimalny poprawny dokument.</p>
+            </a>
+            <a href="examples/02-semantyka.html" class="card">
+                <span class="num">2</span>
+                <h3>Elementy semantyczne</h3>
+                <p>header, nav, main, article, section, aside, footer — strona bez jednego div-a.</p>
+            </a>
+            <a href="examples/03-formularze.html" class="card">
+                <span class="num">3</span>
+                <h3>Formularze HTML5</h3>
+                <p>Nowe typy input, walidacja bez JS, pattern, required, min/max.</p>
+            </a>
+            <a href="examples/04-multimedia.html" class="card">
+                <span class="num">4</span>
+                <h3>Multimedia i Web Storage</h3>
+                <p>Audio, video, canvas + localStorage do zapamiętywania ustawień.</p>
+            </a>
+        </div>
+
+        <p class="section-title">CSS — Stylowanie i layout</p>
+        <div class="grid">
+            <a href="examples/05-selektory.html" class="card css-card">
+                <span class="num">5</span>
+                <h3>Selektory i specyficzność</h3>
+                <p>Element, klasa, ID, potomek, pseudoklasy. Kto wygrywa?</p>
+            </a>
+            <a href="examples/06-boxmodel.html" class="card css-card">
+                <span class="num">6</span>
+                <h3>Box Model</h3>
+                <p>Content, padding, border, margin. Różnica z i bez box-sizing: border-box.</p>
+            </a>
+            <a href="examples/07-flexbox.html" class="card css-card">
+                <span class="num">7</span>
+                <h3>Flexbox</h3>
+                <p>justify-content, align-items, gap, flex-wrap. Nawigacja i centrowanie.</p>
+            </a>
+            <a href="examples/08-grid.html" class="card css-card">
+                <span class="num">8</span>
+                <h3>CSS Grid</h3>
+                <p>grid-template-columns/rows, fr, repeat(), grid-column. Layout strony.</p>
+            </a>
+            <a href="examples/09-responsive.html" class="card css-card">
+                <span class="num">9</span>
+                <h3>Responsive Design</h3>
+                <p>Media queries, mobile first, breakpointy, jednostki rem/vw.</p>
+            </a>
+        </div>
+
+        <p class="section-title">Łączymy wszystko</p>
+        <div class="grid">
+            <a href="examples/10-karta-produktu.html" class="card full-card">
+                <span class="num">10</span>
+                <h3>Karta produktu</h3>
+                <p>Semantyczny HTML + Flexbox + hover + responsywna siatka. Pełny przykład.</p>
+            </a>
+            <a href="examples/11-landing-page.html" class="card full-card">
+                <span class="num">11</span>
+                <h3>Landing Page</h3>
+                <p>Kompletna strona: nawigacja, hero, features grid, formularz, footer. Pełny responsive.</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 8 — CSS Grid</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #333; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 960px; margin: 0 auto; }
+        h1 { color: #7c3aed; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+        .card { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px; }
+        .card h2 { color: #7c3aed; margin-bottom: 16px; }
+        code { background: #f5f3ff; padding: 2px 6px; border-radius: 3px; font-size: 0.85em; color: #7c3aed; }
+        .info-box { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 16px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+
+        /* ===== GRID ITEMS ===== */
+        .grid-item {
+            color: white;
+            padding: 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        .gi-1 { background: #7c3aed; }
+        .gi-2 { background: #0ea5e9; }
+        .gi-3 { background: #10b981; }
+        .gi-4 { background: #f59e0b; }
+        .gi-5 { background: #ef4444; }
+        .gi-6 { background: #ec4899; }
+
+        /* ===== DEMO 1: Basic Grid ===== */
+        .grid-basic {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        /* ===== DEMO 2: Mixed units ===== */
+        .grid-mixed {
+            display: grid;
+            grid-template-columns: 200px 1fr 150px;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        /* ===== DEMO 3: repeat() ===== */
+        .grid-repeat {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        /* ===== DEMO 4: Page layout ===== */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr 180px;
+            grid-template-rows: auto 1fr auto;
+            gap: 12px;
+            min-height: 400px;
+            margin: 16px 0;
+        }
+        .gl-header  { grid-column: 1 / -1; background: #1e293b; color: white; padding: 20px; border-radius: 8px; font-weight: 600; text-align: center; }
+        .gl-sidebar { background: #eff6ff; padding: 16px; border-radius: 8px; border: 2px solid #bfdbfe; }
+        .gl-main    { background: #f0fdf4; padding: 20px; border-radius: 8px; border: 2px solid #bbf7d0; min-height: 200px; }
+        .gl-aside   { background: #fef3c7; padding: 16px; border-radius: 8px; border: 2px solid #fde68a; }
+        .gl-footer  { grid-column: 1 / -1; background: #1e293b; color: #94a3b8; padding: 16px; border-radius: 8px; text-align: center; }
+
+        /* ===== DEMO 5: auto-fill / auto-fit ===== */
+        .grid-auto {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        /* ===== DEMO 6: Span ===== */
+        .grid-span {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .span-2 { grid-column: span 2; }
+        .span-full { grid-column: 1 / -1; }
+        .span-row { grid-row: span 2; }
+
+        .css-code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin: 12px 0;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+        .css-code .prop { color: #7dd3fc; }
+        .css-code .val { color: #fbbf24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ćwiczenie 8: CSS Grid</h1>
+        <p class="subtitle">Dwuwymiarowy układ — wiersze I kolumny jednocześnie</p>
+
+        <!-- BASIC -->
+        <div class="card">
+            <h2>1️⃣ Podstawowy Grid — 3 kolumny</h2>
+            <div class="css-code"><span class="prop">grid-template-columns</span>: <span class="val">1fr 1fr 1fr</span>;</div>
+            <div class="grid-basic">
+                <div class="grid-item gi-1">1</div>
+                <div class="grid-item gi-2">2</div>
+                <div class="grid-item gi-3">3</div>
+                <div class="grid-item gi-4">4</div>
+                <div class="grid-item gi-5">5</div>
+                <div class="grid-item gi-6">6</div>
+            </div>
+            <p style="color:#64748b; font-size:0.85rem;"><code>1fr</code> = 1 ułamek wolnej przestrzeni. Trzy razy <code>1fr</code> = trzy równe kolumny.</p>
+        </div>
+
+        <!-- MIXED -->
+        <div class="card">
+            <h2>2️⃣ Mieszane jednostki</h2>
+            <div class="css-code"><span class="prop">grid-template-columns</span>: <span class="val">200px 1fr 150px</span>;</div>
+            <div class="grid-mixed">
+                <div class="grid-item gi-1">Sidebar<br>200px (stałe)</div>
+                <div class="grid-item gi-2">Main content<br>1fr (elastyczne!)</div>
+                <div class="grid-item gi-3">Panel<br>150px (stałe)</div>
+            </div>
+            <p style="color:#64748b; font-size:0.85rem;">Sidebar i panel mają stałą szerokość. Środek wypełnia resztę → zmniejsz okno przeglądarki!</p>
+        </div>
+
+        <!-- REPEAT -->
+        <div class="card">
+            <h2>3️⃣ repeat() — skrót</h2>
+            <div class="css-code"><span class="prop">grid-template-columns</span>: <span class="val">repeat(4, 1fr)</span>;  /* = 1fr 1fr 1fr 1fr */</div>
+            <div class="grid-repeat">
+                <div class="grid-item gi-1">1</div>
+                <div class="grid-item gi-2">2</div>
+                <div class="grid-item gi-3">3</div>
+                <div class="grid-item gi-4">4</div>
+                <div class="grid-item gi-5">5</div>
+                <div class="grid-item gi-6">6</div>
+                <div class="grid-item gi-1">7</div>
+                <div class="grid-item gi-2">8</div>
+            </div>
+        </div>
+
+        <!-- SPAN -->
+        <div class="card">
+            <h2>4️⃣ Rozciąganie elementów: grid-column / grid-row</h2>
+            <div class="grid-span">
+                <div class="grid-item gi-1 span-full">grid-column: 1 / -1 (cała szerokość)</div>
+                <div class="grid-item gi-2 span-row" style="display:flex; align-items:center; justify-content:center;">grid-row: span 2<br>(2 wiersze)</div>
+                <div class="grid-item gi-3">Normal</div>
+                <div class="grid-item gi-4">Normal</div>
+                <div class="grid-item gi-5 span-2">grid-column: span 2</div>
+            </div>
+        </div>
+
+        <!-- PAGE LAYOUT -->
+        <div class="card">
+            <h2>5️⃣ Layout strony — Grid w akcji</h2>
+            <div class="css-code">
+<span class="prop">display</span>: <span class="val">grid</span>;<br>
+<span class="prop">grid-template-columns</span>: <span class="val">220px 1fr 180px</span>;<br>
+<span class="prop">grid-template-rows</span>: <span class="val">auto 1fr auto</span>;<br>
+<span class="prop">gap</span>: <span class="val">12px</span>;
+            </div>
+            <div class="grid-layout">
+                <div class="gl-header">🏠 HEADER (grid-column: 1 / -1)</div>
+                <div class="gl-sidebar">
+                    <strong>SIDEBAR</strong><br>220px
+                    <ul style="margin-top: 12px; padding-left: 16px; font-size: 0.85rem;">
+                        <li>Dashboard</li>
+                        <li>Projekty</li>
+                        <li>Użytkownicy</li>
+                        <li>Ustawienia</li>
+                    </ul>
+                </div>
+                <div class="gl-main">
+                    <strong>MAIN CONTENT</strong> (1fr — elastyczny)<br>
+                    <p style="color: #64748b; margin-top: 8px;">Tu trafia główna treść aplikacji. Ta kolumna rośnie i kurczy się z oknem przeglądarki.</p>
+                </div>
+                <div class="gl-aside">
+                    <strong>ASIDE</strong><br>180px
+                    <p style="font-size:0.8rem; color:#92400e; margin-top:8px;">Widgety, powiadomienia, statystyki</p>
+                </div>
+                <div class="gl-footer">FOOTER (grid-column: 1 / -1)</div>
+            </div>
+        </div>
+
+        <!-- AUTO-FILL -->
+        <div class="card">
+            <h2>6️⃣ auto-fill + minmax() — responsywność bez media queries!</h2>
+            <div class="css-code"><span class="prop">grid-template-columns</span>: <span class="val">repeat(auto-fill, minmax(180px, 1fr))</span>;</div>
+            <p style="margin: 8px 0; color: #64748b;">Zmniejsz okno przeglądarki — karty same się przeorganizują:</p>
+            <div class="grid-auto">
+                <div class="grid-item gi-1">Karta 1</div>
+                <div class="grid-item gi-2">Karta 2</div>
+                <div class="grid-item gi-3">Karta 3</div>
+                <div class="grid-item gi-4">Karta 4</div>
+                <div class="grid-item gi-5">Karta 5</div>
+                <div class="grid-item gi-6">Karta 6</div>
+                <div class="grid-item gi-1">Karta 7</div>
+                <div class="grid-item gi-2">Karta 8</div>
+            </div>
+            <p style="color:#64748b; font-size:0.85rem;"><code>auto-fill</code> = tyle kolumn ile się mieści. <code>minmax(180px, 1fr)</code> = minimum 180px, maksimum: wypełnij.</p>
+        </div>
+
+        <!-- FLEX vs GRID -->
+        <div class="card">
+            <h2>🤔 Kiedy Flexbox, kiedy Grid?</h2>
+            <table style="width:100%; border-collapse:collapse;">
+                <tr style="background:#f5f3ff;">
+                    <th style="padding:10px; text-align:left; border-bottom: 2px solid #e2e8f0;">Flexbox</th>
+                    <th style="padding:10px; text-align:left; border-bottom: 2px solid #e2e8f0;">Grid</th>
+                </tr>
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #f1f5f9;">Nawigacja, toolbar</td>
+                    <td style="padding:10px; border-bottom:1px solid #f1f5f9;">Cały layout strony</td>
+                </tr>
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #f1f5f9;">Lista kart w rzędzie</td>
+                    <td style="padding:10px; border-bottom:1px solid #f1f5f9;">Galeria zdjęć</td>
+                </tr>
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #f1f5f9;">Centrowanie elementu</td>
+                    <td style="padding:10px; border-bottom:1px solid #f1f5f9;">Dashboard z widgetami</td>
+                </tr>
+                <tr>
+                    <td style="padding:10px;">Jednowymiarowy (wiersz LUB kolumna)</td>
+                    <td style="padding:10px;">Dwuwymiarowy (wiersze I kolumny)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <strong>Zadanie:</strong>
+            <ol style="margin-top: 8px; padding-left: 20px;">
+                <li>Zmodyfikuj layout strony: zamień 3-kolumnowy na 2-kolumnowy (bez aside)</li>
+                <li>Stwórz galerię zdjęć 3×3 z jednym zdjęciem rozciągniętym na 2×2 (<code>grid-column: span 2; grid-row: span 2</code>)</li>
+                <li>Otwórz DevTools → w zakładce Elements kliknij na element z <code>display: grid</code> — zobaczysz narzędzie "Grid overlay"</li>
+            </ol>
+        </div>
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+</body>
+</html>

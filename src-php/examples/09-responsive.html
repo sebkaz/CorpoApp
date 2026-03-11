@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 9 — Responsive Design</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #333; line-height: 1.6; }
+
+        .info-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: #1e293b; color: white;
+            padding: 10px 20px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .info-bar .size { color: #fbbf24; font-weight: bold; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+        h1 { color: #7c3aed; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+        .card { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px; }
+        .card h2 { color: #7c3aed; margin-bottom: 16px; }
+        code { background: #f5f3ff; padding: 2px 6px; border-radius: 3px; font-size: 0.85em; color: #7c3aed; }
+        .info-box { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 16px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+
+        /* ===========================
+           RESPONSIVE GRID DEMO
+           Mobile First approach
+           =========================== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;  /* MOBILE: 1 kolumna */
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        /* TABLET: 768px+ → 2 kolumny */
+        @media (min-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* DESKTOP: 1024px+ → 3 kolumny */
+        @media (min-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        .product-card .img-placeholder {
+            height: 160px;
+            background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        .product-card .content { padding: 16px; }
+        .product-card h3 { margin-bottom: 4px; }
+        .product-card .price { color: #7c3aed; font-weight: bold; font-size: 1.2rem; }
+
+        /* ===========================
+           RESPONSIVE NAV
+           =========================== */
+        .demo-nav {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin: 16px 0;
+        }
+        .demo-nav .nav-inner {
+            display: flex;
+            flex-direction: column;  /* MOBILE: kolumna */
+            gap: 8px;
+        }
+        .demo-nav .logo { color: white; font-weight: bold; font-size: 1.2rem; }
+        .demo-nav a { color: #94a3b8; text-decoration: none; padding: 6px 0; }
+
+        @media (min-width: 768px) {
+            .demo-nav .nav-inner {
+                flex-direction: row;  /* TABLET+: wiersz */
+                justify-content: space-between;
+                align-items: center;
+            }
+            .demo-nav .links { display: flex; gap: 16px; }
+        }
+
+        /* ===========================
+           RESPONSIVE TYPOGRAPHY
+           =========================== */
+        .typo-demo h2 {
+            font-size: 1.5rem;  /* Mobile */
+        }
+        @media (min-width: 768px) {
+            .typo-demo h2 { font-size: 2rem; }
+        }
+        @media (min-width: 1024px) {
+            .typo-demo h2 { font-size: 2.5rem; }
+        }
+
+        /* CLAMP — nowoczesna alternatywa bez media queries */
+        .clamp-demo {
+            font-size: clamp(1rem, 2.5vw, 2rem);
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+
+        /* ===========================
+           BREAKPOINT INDICATOR
+           =========================== */
+        .bp-indicator { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+        .bp-box {
+            padding: 8px 16px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+            border: 2px solid #e2e8f0; color: #94a3b8;
+        }
+        .bp-box.mobile  { border-color: #ef4444; color: #ef4444; }
+        .bp-box.tablet  { border-color: #f59e0b; color: #f59e0b; display: none; }
+        .bp-box.desktop { border-color: #10b981; color: #10b981; display: none; }
+        .bp-box.large   { border-color: #7c3aed; color: #7c3aed; display: none; }
+
+        @media (min-width: 768px) {
+            .bp-box.mobile  { border-color: #e2e8f0; color: #94a3b8; }
+            .bp-box.tablet  { display: block; }
+        }
+        @media (min-width: 1024px) {
+            .bp-box.tablet  { border-color: #e2e8f0; color: #94a3b8; }
+            .bp-box.desktop { display: block; }
+        }
+        @media (min-width: 1440px) {
+            .bp-box.desktop { border-color: #e2e8f0; color: #94a3b8; }
+            .bp-box.large   { display: block; }
+        }
+
+        /* Units comparison */
+        .unit-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        .unit-table th, .unit-table td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+        .unit-table th { background: #f5f3ff; color: #7c3aed; }
+    </style>
+</head>
+<body>
+
+    <div class="info-bar">
+        Szerokość okna: <span class="size" id="window-size">---</span>px
+        | Breakpoint: <span class="size" id="current-bp">---</span>
+    </div>
+
+    <div class="container">
+        <h1>Ćwiczenie 9: Responsive Design</h1>
+        <p class="subtitle">Zmniejszaj okno przeglądarki i obserwuj zmiany!</p>
+
+        <!-- BREAKPOINT INDICATOR -->
+        <div class="card">
+            <h2>📏 Aktywne breakpointy</h2>
+            <p>Kolorowy = aktywny. Zmień rozmiar okna:</p>
+            <div class="bp-indicator">
+                <div class="bp-box mobile">📱 Mobile (&lt;768px)</div>
+                <div class="bp-box tablet">📱 Tablet (768px+)</div>
+                <div class="bp-box desktop">💻 Desktop (1024px+)</div>
+                <div class="bp-box large">🖥️ Large (1440px+)</div>
+            </div>
+        </div>
+
+        <!-- RESPONSIVE NAV -->
+        <div class="card">
+            <h2>🧭 Responsywna nawigacja</h2>
+            <p style="margin-bottom: 8px;">Mobile: kolumna. Tablet+: wiersz z <code>space-between</code>.</p>
+            <div class="demo-nav">
+                <div class="nav-inner">
+                    <span class="logo">🚀 CorpoApp</span>
+                    <div class="links">
+                        <a href="#">Dashboard</a>
+                        <a href="#">Projekty</a>
+                        <a href="#">Zespół</a>
+                        <a href="#">Kontakt</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="card">
+            <h2>🛍️ Responsywna siatka produktów</h2>
+            <p style="margin-bottom: 8px;">1 kolumna → 2 kolumny → 3 kolumny (zmień rozmiar okna)</p>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="img-placeholder">💻</div>
+                    <div class="content"><h3>Laptop Pro</h3><p class="price">5 499 zł</p></div>
+                </div>
+                <div class="product-card">
+                    <div class="img-placeholder" style="background: linear-gradient(135deg, #10b981, #0ea5e9);">📱</div>
+                    <div class="content"><h3>Smartphone X</h3><p class="price">3 299 zł</p></div>
+                </div>
+                <div class="product-card">
+                    <div class="img-placeholder" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">🎧</div>
+                    <div class="content"><h3>Słuchawki Pro</h3><p class="price">899 zł</p></div>
+                </div>
+                <div class="product-card">
+                    <div class="img-placeholder" style="background: linear-gradient(135deg, #ec4899, #7c3aed);">⌚</div>
+                    <div class="content"><h3>Smartwatch</h3><p class="price">1 299 zł</p></div>
+                </div>
+                <div class="product-card">
+                    <div class="img-placeholder" style="background: linear-gradient(135deg, #1e293b, #475569);">🖥️</div>
+                    <div class="content"><h3>Monitor 27"</h3><p class="price">1 899 zł</p></div>
+                </div>
+                <div class="product-card">
+                    <div class="img-placeholder" style="background: linear-gradient(135deg, #0284c7, #7c3aed);">⌨️</div>
+                    <div class="content"><h3>Klawiatura Mech</h3><p class="price">449 zł</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TYPOGRAPHY -->
+        <div class="card typo-demo">
+            <h2>Responsywna typografia</h2>
+            <p style="margin-bottom: 12px;">Ten nagłówek zmienia rozmiar z media queries (1.5rem → 2rem → 2.5rem):</p>
+            <h2 style="color: #1e293b;">Nagłówek responsywny</h2>
+            <p style="margin: 16px 0 8px;">A ten używa <code>clamp()</code> — płynna zmiana bez breakpointów:</p>
+            <p class="clamp-demo">font-size: clamp(1rem, 2.5vw, 2rem)</p>
+        </div>
+
+        <!-- UNITS -->
+        <div class="card">
+            <h2>📐 Jednostki responsywne</h2>
+            <table class="unit-table">
+                <tr><th>Jednostka</th><th>Odniesienie</th><th>Przykład</th></tr>
+                <tr><td><code>rem</code></td><td>Font-size html (16px)</td><td><code>font-size: 1.5rem</code> = 24px</td></tr>
+                <tr><td><code>em</code></td><td>Font-size rodzica</td><td><code>padding: 1em</code> = rozmiar fontu</td></tr>
+                <tr><td><code>%</code></td><td>Rozmiar rodzica</td><td><code>width: 50%</code></td></tr>
+                <tr><td><code>vw / vh</code></td><td>1% okna</td><td><code>height: 100vh</code> = pełny ekran</td></tr>
+                <tr><td><code>fr</code></td><td>Wolna przestrzeń (Grid)</td><td><code>1fr 2fr</code> = proporcja 1:2</td></tr>
+                <tr><td><code>clamp()</code></td><td>Min, preferowana, max</td><td><code>clamp(1rem, 3vw, 2rem)</code></td></tr>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <strong>Zadanie:</strong>
+            <ol style="margin-top: 8px; padding-left: 20px;">
+                <li>Otwórz DevTools (F12) → kliknij ikonę 📱 (Toggle device toolbar) → testuj na iPhone, iPad, Desktop</li>
+                <li>Dodaj breakpoint 1440px z 4 kolumnami produktów</li>
+                <li>Zamień <code>repeat(auto-fill, minmax(180px, 1fr))</code> na <code>auto-fit</code> — jaka różnica?</li>
+            </ol>
+        </div>
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+
+    <script>
+    function updateSize() {
+        document.getElementById('window-size').textContent = window.innerWidth;
+        const w = window.innerWidth;
+        let bp = 'Mobile (<768)';
+        if (w >= 1440) bp = 'Large (1440+)';
+        else if (w >= 1024) bp = 'Desktop (1024+)';
+        else if (w >= 768) bp = 'Tablet (768+)';
+        document.getElementById('current-bp').textContent = bp;
+    }
+    window.addEventListener('resize', updateSize);
+    updateSize();
+    </script>
+</body>
+</html>

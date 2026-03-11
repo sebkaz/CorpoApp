@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 2 — Semantyka HTML5</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; color: #333; line-height: 1.6; }
+
+        /* ===== Kolorujemy semantyczne elementy, żeby były widoczne ===== */
+        header  { background: #1e40af; color: white; padding: 20px 30px; }
+        nav     { background: #1e3a8a; padding: 10px 30px; }
+        nav a   { color: #93c5fd; text-decoration: none; margin-right: 20px; }
+        nav a:hover { color: white; text-decoration: underline; }
+        main    { display: flex; gap: 30px; max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        article { flex: 2; }
+        aside   { flex: 1; background: #f0f9ff; border: 1px solid #bfdbfe; padding: 20px; border-radius: 8px; align-self: flex-start; }
+        section { margin-bottom: 24px; padding: 20px; background: #fafafa; border-radius: 8px; }
+        footer  { background: #1e293b; color: #94a3b8; text-align: center; padding: 20px; margin-top: 40px; }
+
+        h1 { margin: 0; }
+        h2 { color: #1e40af; margin-bottom: 12px; }
+        h3 { color: #334155; margin-bottom: 8px; }
+        p  { margin-bottom: 12px; }
+
+        /* Etykiety pokazujące nazwę tagu */
+        header::before  { content: "<header>"; }
+        nav::before     { content: "<nav>"; }
+        main::before    { content: "<main>"; position: absolute; }
+        article::before { content: "<article>"; }
+        aside::before   { content: "<aside>"; }
+        section::before { content: "<section>"; }
+        footer::before  { content: "<footer>"; }
+
+        header::before, nav::before, main::before,
+        article::before, aside::before, section::before, footer::before {
+            display: inline-block;
+            background: rgba(0,0,0,0.15);
+            color: rgba(255,255,255,0.9);
+            font-family: monospace;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+        }
+        article::before, section::before, aside::before {
+            background: rgba(30, 64, 175, 0.1);
+            color: #1e40af;
+        }
+        main { position: relative; padding-top: 30px; }
+
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid #0066cc;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER: nagłówek strony ===== -->
+    <header>
+        <h1>🏛️ Portal Uczelniany</h1>
+        <p>Wewnętrzny system informacyjny</p>
+    </header>
+
+    <!-- ===== NAV: nawigacja ===== -->
+    <nav>
+        <a href="#">Aktualności</a>
+        <a href="#">Plany zajęć</a>
+        <a href="#">Oceny</a>
+        <a href="#">Kontakt</a>
+    </nav>
+
+    <!-- ===== MAIN: główna treść (tylko jeden na stronę!) ===== -->
+    <main>
+        <!-- ===== ARTICLE: samodzielna treść ===== -->
+        <article>
+            <h2>Zapisy na semestr letni 2026</h2>
+
+            <!-- ===== SECTION: sekcja tematyczna artykułu ===== -->
+            <section>
+                <h3>Terminy zapisów</h3>
+                <p>Zapisy na przedmioty obieralne ruszają 15 marca 2026.
+                   System USOS będzie dostępny od godziny 8:00.</p>
+                <p>Pamiętajcie o wcześniejszym zaplanowaniu planu zajęć.</p>
+            </section>
+
+            <section>
+                <h3>Wymagane dokumenty</h3>
+                <p>Studenci rozpoczynający praktyki powinni dostarczyć:</p>
+                <ul>
+                    <li>Podanie do dziekana</li>
+                    <li>Umowę z zakładem pracy</li>
+                    <li>Plan praktyk zatwierdzony przez opiekuna</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Kontakt z dziekanatem</h3>
+                <p>Budynek główny, pokój 215. Godziny przyjęć: 9:00 – 14:00.</p>
+            </section>
+        </article>
+
+        <!-- ===== ASIDE: treść poboczna (sidebar) ===== -->
+        <aside>
+            <h3>Nadchodzące wydarzenia</h3>
+            <ul>
+                <li>15.03 — Zapisy na przedmioty</li>
+                <li>20.03 — Wykład otwarty: AI w przemyśle</li>
+                <li>01.04 — Targi pracy WAT</li>
+            </ul>
+
+            <h3 style="margin-top: 16px;">Przydatne linki</h3>
+            <ul>
+                <li><a href="#">System USOS</a></li>
+                <li><a href="#">Biblioteka</a></li>
+                <li><a href="#">E-learning</a></li>
+            </ul>
+        </aside>
+    </main>
+
+    <!-- ===== FOOTER: stopka strony ===== -->
+    <footer>
+        <p>&copy; 2026 Wojskowa Akademia Techniczna — Wydział Cybernetyki</p>
+    </footer>
+
+    <!-- Instrukcja pod spodem -->
+    <div style="max-width: 900px; margin: 30px auto; padding: 0 20px;">
+        <div class="info-box">
+            <strong>Zadanie:</strong>
+            <ol style="margin-top: 8px; padding-left: 20px;">
+                <li>Otwórz DevTools (F12) → Elements. Rozwiń drzewo DOM i zobacz semantyczną strukturę.</li>
+                <li>Zamień wszystkie semantyczne tagi na <code>&lt;div&gt;</code> — czy coś się zmieni wizualnie? (nie) Ale sprawdź czytnik ekranowy i SEO.</li>
+                <li>Dodaj nowy <code>&lt;article&gt;</code> z inną wiadomością.</li>
+                <li>Przenieś <code>&lt;aside&gt;</code> na lewą stronę (zmień kolejność w CSS: <code>flex-direction: row-reverse</code>).</li>
+            </ol>
+        </div>
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+
+</body>
+</html>

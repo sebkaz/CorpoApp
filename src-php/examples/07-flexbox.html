@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 7 — Flexbox</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #333; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { color: #7c3aed; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+        .card { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px; }
+        .card h2 { color: #7c3aed; margin-bottom: 16px; }
+        code { background: #f5f3ff; padding: 2px 6px; border-radius: 3px; font-size: 0.85em; color: #7c3aed; }
+        .info-box { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 16px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+
+        /* ===== FLEX DEMOS ===== */
+        .flex-demo {
+            border: 2px dashed #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+            min-height: 120px;
+        }
+        .flex-item {
+            background: #7c3aed;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .flex-item:nth-child(2) { background: #0ea5e9; }
+        .flex-item:nth-child(3) { background: #10b981; }
+        .flex-item:nth-child(4) { background: #f59e0b; }
+        .flex-item:nth-child(5) { background: #ef4444; }
+
+        .prop-label {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #7c3aed;
+            font-weight: 600;
+            margin: 8px 0 4px;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .controls button {
+            padding: 6px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-family: monospace;
+            background: white;
+            transition: all 0.2s;
+        }
+        .controls button:hover { border-color: #7c3aed; }
+        .controls button.active { background: #7c3aed; color: white; border-color: #7c3aed; }
+
+        /* Navbar demo */
+        .demo-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e293b;
+            padding: 12px 24px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+        .demo-navbar .logo { color: white; font-weight: bold; font-size: 1.2rem; }
+        .demo-navbar .menu { display: flex; gap: 16px; }
+        .demo-navbar a { color: #94a3b8; text-decoration: none; }
+        .demo-navbar a:hover { color: white; }
+        .demo-navbar .btn-login { background: #7c3aed; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; }
+
+        /* Center demo */
+        .demo-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+        .center-box {
+            background: #7c3aed;
+            color: white;
+            padding: 24px 48px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ćwiczenie 7: Flexbox</h1>
+        <p class="subtitle">Jednowymiarowy układ — wiersz lub kolumna</p>
+
+        <!-- INTERACTIVE PLAYGROUND -->
+        <div class="card">
+            <h2>🎮 Interaktywny Flexbox</h2>
+            <p>Klikaj przyciski, aby zmieniać właściwości kontenera flex:</p>
+
+            <p class="prop-label">justify-content (oś główna →):</p>
+            <div class="controls" id="jc-controls">
+                <button class="active" onclick="setProp('justifyContent','flex-start',this,'jc-controls')">flex-start</button>
+                <button onclick="setProp('justifyContent','center',this,'jc-controls')">center</button>
+                <button onclick="setProp('justifyContent','flex-end',this,'jc-controls')">flex-end</button>
+                <button onclick="setProp('justifyContent','space-between',this,'jc-controls')">space-between</button>
+                <button onclick="setProp('justifyContent','space-around',this,'jc-controls')">space-around</button>
+                <button onclick="setProp('justifyContent','space-evenly',this,'jc-controls')">space-evenly</button>
+            </div>
+
+            <p class="prop-label">align-items (oś poprzeczna ↕):</p>
+            <div class="controls" id="ai-controls">
+                <button onclick="setProp('alignItems','flex-start',this,'ai-controls')">flex-start</button>
+                <button class="active" onclick="setProp('alignItems','center',this,'ai-controls')">center</button>
+                <button onclick="setProp('alignItems','flex-end',this,'ai-controls')">flex-end</button>
+                <button onclick="setProp('alignItems','stretch',this,'ai-controls')">stretch</button>
+            </div>
+
+            <p class="prop-label">flex-direction:</p>
+            <div class="controls" id="fd-controls">
+                <button class="active" onclick="setProp('flexDirection','row',this,'fd-controls')">row</button>
+                <button onclick="setProp('flexDirection','column',this,'fd-controls')">column</button>
+                <button onclick="setProp('flexDirection','row-reverse',this,'fd-controls')">row-reverse</button>
+            </div>
+
+            <p class="prop-label">gap:</p>
+            <div class="controls" id="gap-controls">
+                <button onclick="setProp('gap','0px',this,'gap-controls')">0px</button>
+                <button class="active" onclick="setProp('gap','12px',this,'gap-controls')">12px</button>
+                <button onclick="setProp('gap','24px',this,'gap-controls')">24px</button>
+                <button onclick="setProp('gap','48px',this,'gap-controls')">48px</button>
+            </div>
+
+            <div class="flex-demo" id="flex-playground" style="display:flex; justify-content:flex-start; align-items:center; gap:12px;">
+                <div class="flex-item">A</div>
+                <div class="flex-item" style="padding:32px 24px;">B (wyższy)</div>
+                <div class="flex-item">C</div>
+                <div class="flex-item">D</div>
+            </div>
+            <p id="current-css" style="font-family: monospace; font-size: 0.8rem; color: #64748b; margin-top: 8px;"></p>
+        </div>
+
+        <!-- NAVBAR -->
+        <div class="card">
+            <h2>🧭 Praktyka: Nawigacja z Flexbox</h2>
+            <p style="margin-bottom: 8px;"><code>justify-content: space-between</code> — logo na lewo, przycisk na prawo, menu w środku.</p>
+            <div class="demo-navbar">
+                <span class="logo">CorpoApp</span>
+                <div class="menu">
+                    <a href="#">Dashboard</a>
+                    <a href="#">Projekty</a>
+                    <a href="#">Zespół</a>
+                </div>
+                <a href="#" class="btn-login">Zaloguj</a>
+            </div>
+            <p style="color: #64748b; font-size: 0.85rem;">3 linie CSS: <code>display: flex</code> + <code>justify-content: space-between</code> + <code>align-items: center</code></p>
+        </div>
+
+        <!-- CENTERING -->
+        <div class="card">
+            <h2>🎯 Centrowanie w pionie i poziomie</h2>
+            <p style="margin-bottom: 8px;">Przed Flexboxem wymagało 10+ linii hacków. Teraz: 3 linie.</p>
+            <div class="demo-center">
+                <div class="center-box">Wycentrowany!</div>
+            </div>
+            <div style="background: #f1f5f9; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 0.85rem;">
+                display: flex;<br>
+                justify-content: center;<br>
+                align-items: center;<br>
+                height: 100vh; /* lub inna wysokość */
+            </div>
+        </div>
+
+        <!-- FLEX GROW -->
+        <div class="card">
+            <h2>📐 flex: 1 — elastyczne elementy</h2>
+            <p style="margin-bottom: 12px;"><code>flex: 1</code> mówi elementowi: "wypełnij dostępną przestrzeń".</p>
+            <div class="flex-demo" style="display: flex; gap: 12px;">
+                <div class="flex-item" style="width:120px;">Stała 120px</div>
+                <div class="flex-item" style="flex:1; background:#0ea5e9;">flex: 1 (rośnie!)</div>
+                <div class="flex-item" style="width:120px; background:#10b981;">Stała 120px</div>
+            </div>
+            <p style="margin-top: 12px; margin-bottom: 12px;">Dwa elementy z <code>flex: 1</code> — dzielą przestrzeń po połowie:</p>
+            <div class="flex-demo" style="display: flex; gap: 12px;">
+                <div class="flex-item" style="flex:1;">flex: 1</div>
+                <div class="flex-item" style="flex:1; background:#0ea5e9;">flex: 1</div>
+            </div>
+            <p style="margin-top: 12px; margin-bottom: 12px;"><code>flex: 2</code> vs <code>flex: 1</code> — proporcje 2:1:</p>
+            <div class="flex-demo" style="display: flex; gap: 12px;">
+                <div class="flex-item" style="flex:2;">flex: 2 (2/3 przestrzeni)</div>
+                <div class="flex-item" style="flex:1; background:#0ea5e9;">flex: 1 (1/3)</div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>Zadanie:</strong>
+            <ol style="margin-top: 8px; padding-left: 20px;">
+                <li>Zbuduj footer z 3 kolumnami: logo (stałe 200px), linki (flex: 1), social media (stałe 150px)</li>
+                <li>Stwórz karty cenowe (3 karty w rzędzie, środkowa z <code>flex: 1.2</code> — większa)</li>
+                <li>Użyj <code>flex-wrap: wrap</code> aby karty zawijały się na mniejszych ekranach</li>
+            </ol>
+        </div>
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+
+    <script>
+    const playground = document.getElementById('flex-playground');
+    function setProp(prop, val, btn, groupId) {
+        playground.style[prop] = val;
+        document.querySelectorAll(`#${groupId} button`).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateCssDisplay();
+    }
+    function updateCssDisplay() {
+        const s = playground.style;
+        document.getElementById('current-css').textContent =
+            `display: flex; justify-content: ${s.justifyContent}; align-items: ${s.alignItems}; flex-direction: ${s.flexDirection}; gap: ${s.gap};`;
+    }
+    updateCssDisplay();
+    </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 6 — Box Model</title>
+    <style>
+        * { margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #333; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { color: #7c3aed; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+        .card { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px; }
+        .card h2 { color: #7c3aed; margin-bottom: 16px; }
+        code { background: #f5f3ff; padding: 2px 6px; border-radius: 3px; font-size: 0.85em; color: #7c3aed; }
+        .info-box { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 16px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+
+        /* ===== BOX MODEL VISUALIZER ===== */
+        .box-vis {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .bm-margin {
+            background: #fecaca;
+            padding: 25px;
+            border-radius: 4px;
+            position: relative;
+        }
+        .bm-margin::after { content: "margin"; position: absolute; top: 4px; left: 8px; font-size: 0.7rem; color: #dc2626; font-weight: 600; }
+        .bm-border {
+            background: #bbf7d0;
+            padding: 20px;
+            border-radius: 4px;
+            position: relative;
+        }
+        .bm-border::after { content: "border"; position: absolute; top: 4px; left: 8px; font-size: 0.7rem; color: #16a34a; font-weight: 600; }
+        .bm-padding {
+            background: #bfdbfe;
+            padding: 25px;
+            border-radius: 4px;
+            position: relative;
+        }
+        .bm-padding::after { content: "padding"; position: absolute; top: 4px; left: 8px; font-size: 0.7rem; color: #2563eb; font-weight: 600; }
+        .bm-content {
+            background: white;
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 600;
+            min-width: 120px;
+        }
+
+        /* ===== COMPARISON ===== */
+        .compare {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .compare-box {
+            flex: 1;
+            min-width: 280px;
+        }
+        .compare-box h3 {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        /* BEZ box-sizing */
+        .box-default {
+            width: 300px;
+            padding: 20px;
+            border: 5px solid #7c3aed;
+            margin-bottom: 12px;
+            background: #f5f3ff;
+            /* box-sizing: content-box (domyślne) */
+        }
+
+        /* Z box-sizing: border-box */
+        .box-border {
+            box-sizing: border-box;
+            width: 300px;
+            padding: 20px;
+            border: 5px solid #0ea5e9;
+            margin-bottom: 12px;
+            background: #f0f9ff;
+        }
+
+        .ruler {
+            width: 300px;
+            height: 20px;
+            background: repeating-linear-gradient(90deg, #e2e8f0 0px, #e2e8f0 1px, transparent 1px, transparent 30px);
+            border-bottom: 2px solid #94a3b8;
+            position: relative;
+            margin-top: 8px;
+        }
+        .ruler::before { content: "0"; position: absolute; left: 0; bottom: -18px; font-size: 0.7rem; color: #64748b; }
+        .ruler::after { content: "300px"; position: absolute; right: 0; bottom: -18px; font-size: 0.7rem; color: #64748b; }
+
+        .calc {
+            background: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+        .calc .result { color: #dc2626; font-weight: bold; }
+        .calc .ok { color: #16a34a; font-weight: bold; }
+
+        /* ===== INTERACTIVE ===== */
+        .interactive-box {
+            background: #eff6ff;
+            border: 3px solid #3b82f6;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0;
+        }
+        .slider-row label {
+            min-width: 80px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .slider-row input[type="range"] { flex: 1; }
+        .slider-row .val { font-family: monospace; min-width: 50px; text-align: right; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ćwiczenie 6: Box Model</h1>
+        <p class="subtitle">Każdy element HTML to prostokąt z czterema warstwami</p>
+
+        <!-- VISUALIZER -->
+        <div class="card">
+            <h2>📦 Model pudełkowy</h2>
+            <div class="box-vis">
+                <div class="bm-margin">
+                    <div class="bm-border">
+                        <div class="bm-padding">
+                            <div class="bm-content">content</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align:center; color: #64748b; font-size: 0.85rem;">
+                <span style="color:#dc2626">■</span> margin →
+                <span style="color:#16a34a">■</span> border →
+                <span style="color:#2563eb">■</span> padding →
+                <span>□</span> content
+            </p>
+        </div>
+
+        <!-- COMPARISON -->
+        <div class="card">
+            <h2>🔍 content-box vs border-box</h2>
+            <p style="margin-bottom: 16px;">Oba elementy mają <code>width: 300px</code>, <code>padding: 20px</code>, <code>border: 5px</code>. Który naprawdę zajmuje 300px?</p>
+            
+            <div class="compare">
+                <div class="compare-box">
+                    <h3>❌ Domyślne: <code>box-sizing: content-box</code></h3>
+                    <div class="box-default">
+                        width: 300px (ale to TYLKO content!)
+                    </div>
+                    <div class="ruler" style="width: 350px;"></div>
+                    <div class="calc">
+                        content: 300px<br>
+                        + padding: 20×2 = 40px<br>
+                        + border: 5×2 = 10px<br>
+                        = <span class="result">350px na ekranie!</span>
+                    </div>
+                </div>
+                <div class="compare-box">
+                    <h3>✅ Lepsze: <code>box-sizing: border-box</code></h3>
+                    <div class="box-border">
+                        width: 300px (ŁĄCZNIE z padding i border)
+                    </div>
+                    <div class="ruler"></div>
+                    <div class="calc">
+                        TOTAL: 300px<br>
+                        - border: 5×2 = 10px<br>
+                        - padding: 20×2 = 40px<br>
+                        = <span class="ok">content: 250px (ale 300px na ekranie!)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE -->
+        <div class="card">
+            <h2>🎮 Interaktywna demonstracja</h2>
+            <p style="margin-bottom: 12px;">Zmieniaj wartości suwakami — obserwuj jak zmienia się element:</p>
+
+            <div class="slider-row">
+                <label>Padding:</label>
+                <input type="range" id="s-padding" min="0" max="60" value="20" oninput="updateBox()">
+                <span class="val" id="v-padding">20px</span>
+            </div>
+            <div class="slider-row">
+                <label>Border:</label>
+                <input type="range" id="s-border" min="0" max="20" value="3" oninput="updateBox()">
+                <span class="val" id="v-border">3px</span>
+            </div>
+            <div class="slider-row">
+                <label>Margin:</label>
+                <input type="range" id="s-margin" min="0" max="60" value="20" oninput="updateBox()">
+                <span class="val" id="v-margin">20px</span>
+            </div>
+            <div class="slider-row">
+                <label>box-sizing:</label>
+                <select id="s-boxsizing" onchange="updateBox()" style="padding: 6px; border-radius: 4px; border: 1px solid #e2e8f0;">
+                    <option value="border-box">border-box ✅</option>
+                    <option value="content-box">content-box</option>
+                </select>
+                <span class="val" id="v-total"></span>
+            </div>
+
+            <div class="interactive-box" id="demo-box">
+                width: 300px<br>
+                <span id="box-info"></span>
+            </div>
+        </div>
+
+        <!-- RESET -->
+        <div class="card">
+            <h2>🔧 Uniwersalny reset — dodaj na początek KAŻDEGO projektu</h2>
+            <div class="calc" style="font-size: 1rem;">
+                *, *::before, *::after {<br>
+                &nbsp;&nbsp;box-sizing: border-box;<br>
+                }
+            </div>
+            <p style="margin-top: 12px; color: #64748b;">Dzięki temu <code>width: 300px</code> zawsze oznacza 300px na ekranie.</p>
+        </div>
+
+        <div class="info-box">
+            <strong>Zadanie:</strong> Otwórz DevTools (F12) → kliknij na dowolny element → zakładka "Computed".
+            Zobaczysz interaktywny diagram Box Model z rzeczywistymi wartościami.
+        </div>
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+
+    <script>
+    function updateBox() {
+        const p = document.getElementById('s-padding').value;
+        const b = document.getElementById('s-border').value;
+        const m = document.getElementById('s-margin').value;
+        const bs = document.getElementById('s-boxsizing').value;
+        const box = document.getElementById('demo-box');
+
+        document.getElementById('v-padding').textContent = p + 'px';
+        document.getElementById('v-border').textContent = b + 'px';
+        document.getElementById('v-margin').textContent = m + 'px';
+
+        box.style.padding = p + 'px';
+        box.style.borderWidth = b + 'px';
+        box.style.margin = m + 'px';
+        box.style.boxSizing = bs;
+
+        const total = bs === 'content-box' ? 300 + parseInt(p)*2 + parseInt(b)*2 : 300;
+        document.getElementById('v-total').textContent = `= ${total}px`;
+        document.getElementById('box-info').textContent = `Rzeczywista szerokość: ${total}px`;
+    }
+    updateBox();
+    </script>
+</body>
+</html>

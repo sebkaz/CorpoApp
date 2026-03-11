@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 5 — Selektory CSS i specyficzność</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #333; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { color: #7c3aed; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+        .card { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px; }
+        .card h2 { color: #7c3aed; margin-bottom: 16px; font-size: 1.2rem; }
+        code { background: #f5f3ff; padding: 2px 6px; border-radius: 3px; font-size: 0.85em; color: #7c3aed; }
+        .info-box { background: #f5f3ff; border-left: 4px solid #7c3aed; padding: 16px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+
+        /* ===== PLAYGROUND AREA ===== */
+        .playground {
+            background: #fafafa;
+            border: 2px dashed #e2e8f0;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 16px 0;
+        }
+        .playground h3 { font-size: 1rem; color: #475569; margin-bottom: 12px; }
+
+        /* ======================================================
+           DEMO 1: Selektor elementu — celuje we WSZYSTKIE <p>
+           Specyficzność: 0-0-1
+           ====================================================== */
+        .demo-element p {
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        /* ======================================================
+           DEMO 2: Selektor klasy — celuje w elementy z class="highlighted"
+           Specyficzność: 0-1-0 (wygrywa nad selektorem elementu)
+           ====================================================== */
+        .highlighted {
+            background: #fef9c3;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* ======================================================
+           DEMO 3: Selektor ID — celuje w JEDEN element z id="special"
+           Specyficzność: 1-0-0 (wygrywa nad klasą)
+           ====================================================== */
+        #special {
+            color: #dc2626;
+            font-size: 1.2rem;
+            border-left: 4px solid #dc2626;
+            padding-left: 12px;
+        }
+
+        /* ======================================================
+           DEMO 4: Selektor potomka — <a> WEWNĄTRZ <nav>
+           ====================================================== */
+        .demo-nav nav a {
+            color: #1e40af;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+        .demo-nav nav a:hover {
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+        /* Link POZA nav nie jest ostylowany */
+        .demo-nav > a {
+            /* domyślny styl linku */
+        }
+
+        /* ======================================================
+           DEMO 5: Pseudoklasy
+           ====================================================== */
+        .demo-pseudo ul { list-style: none; padding: 0; }
+        .demo-pseudo li {
+            padding: 10px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background 0.2s;
+        }
+        .demo-pseudo li:hover {
+            background: #f1f5f9;
+        }
+        .demo-pseudo li:first-child {
+            font-weight: bold;
+            color: #7c3aed;
+        }
+        .demo-pseudo li:last-child {
+            border-bottom: none;
+        }
+        .demo-pseudo li:nth-child(even) {
+            background: #fafafa;
+        }
+
+        /* ======================================================
+           DEMO 6: Selektor atrybutu
+           ====================================================== */
+        .demo-attr input[type="text"] {
+            border: 2px solid #3b82f6;
+        }
+        .demo-attr input[type="email"] {
+            border: 2px solid #10b981;
+        }
+        .demo-attr input[type="password"] {
+            border: 2px solid #f59e0b;
+        }
+        .demo-attr input {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin: 4px 0 12px;
+            width: 100%;
+        }
+
+        /* ======================================================
+           DEMO 7: WALKA SPECYFICZNOŚCI
+           Który styl wygrywa?
+           ====================================================== */
+        /* Specyficzność: 0-0-1 (element) */
+        .fight-arena p {
+            color: blue;
+        }
+        /* Specyficzność: 0-1-0 (klasa) — WYGRYWA nad elementem */
+        .fight-arena .walczacy {
+            color: green;
+        }
+        /* Specyficzność: 1-0-0 (ID) — WYGRYWA nad klasą */
+        .fight-arena #zwyciezca {
+            color: red;
+        }
+
+        .score-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        .score-table th, .score-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        .score-table th { background: #f5f3ff; color: #7c3aed; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        .score-table .pts { font-family: monospace; font-weight: bold; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ćwiczenie 5: Selektory CSS</h1>
+        <p class="subtitle">Celuj precyzyjnie — zrozum specyficzność</p>
+
+        <!-- DEMO 1 -->
+        <div class="card">
+            <h2>1️⃣ Selektor elementu <code>p { }</code></h2>
+            <div class="playground demo-element">
+                <p>Ten paragraf jest ostylowany przez selektor elementu <code>p</code>.</p>
+                <p>Ten też — selektor celuje we WSZYSTKIE paragrafy.</p>
+            </div>
+        </div>
+
+        <!-- DEMO 2 -->
+        <div class="card">
+            <h2>2️⃣ Selektor klasy <code>.highlighted { }</code></h2>
+            <div class="playground">
+                <p>Zwykły paragraf — bez klasy.</p>
+                <p class="highlighted">Ten paragraf ma class="highlighted" — żółte tło, pogrubienie.</p>
+                <p>Kolejny zwykły paragraf.</p>
+                <p class="highlighted">Jeszcze jeden z klasą highlighted.</p>
+            </div>
+        </div>
+
+        <!-- DEMO 3 -->
+        <div class="card">
+            <h2>3️⃣ Selektor ID <code>#special { }</code></h2>
+            <div class="playground">
+                <p>Zwykły paragraf.</p>
+                <p id="special">Ten paragraf ma id="special" — czerwony, z lewą krawędzią. ID jest unikalne na stronie!</p>
+                <p>Kolejny zwykły paragraf.</p>
+            </div>
+        </div>
+
+        <!-- DEMO 4 -->
+        <div class="card">
+            <h2>4️⃣ Selektor potomka <code>nav a { }</code></h2>
+            <div class="playground demo-nav">
+                <h3>Linki wewnątrz &lt;nav&gt; — ostylowane:</h3>
+                <nav style="margin-bottom: 12px;">
+                    <a href="#">Start</a>
+                    <a href="#">O nas</a>
+                    <a href="#">Kontakt</a>
+                </nav>
+                <h3>Link POZA &lt;nav&gt; — domyślny styl:</h3>
+                <a href="#">Ten link nie jest w nav</a>
+            </div>
+        </div>
+
+        <!-- DEMO 5 -->
+        <div class="card">
+            <h2>5️⃣ Pseudoklasy <code>:hover</code>, <code>:first-child</code>, <code>:nth-child</code></h2>
+            <div class="playground demo-pseudo">
+                <ul>
+                    <li>Pierwszy element (fioletowy, pogrubiony — <code>:first-child</code>)</li>
+                    <li>Drugi element (szare tło — <code>:nth-child(even)</code>)</li>
+                    <li>Trzeci element</li>
+                    <li>Czwarty element (szare tło)</li>
+                    <li>Piąty element</li>
+                    <li>Szósty — ostatni (bez dolnej kreski — <code>:last-child</code>)</li>
+                </ul>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 8px;">Najedź myszką na dowolny element → <code>:hover</code></p>
+            </div>
+        </div>
+
+        <!-- DEMO 6 -->
+        <div class="card">
+            <h2>6️⃣ Selektor atrybutu <code>input[type="email"] { }</code></h2>
+            <div class="playground demo-attr">
+                <label>type="text" → niebieska ramka:</label>
+                <input type="text" placeholder="Zwykły tekst">
+                <label>type="email" → zielona ramka:</label>
+                <input type="email" placeholder="email@example.com">
+                <label>type="password" → pomarańczowa ramka:</label>
+                <input type="password" placeholder="hasło">
+            </div>
+        </div>
+
+        <!-- DEMO 7: SPECIFICITY FIGHT -->
+        <div class="card">
+            <h2>⚔️ Walka specyficzności: Kto wygrywa?</h2>
+            <div class="playground fight-arena">
+                <p>Ten paragraf jest <strong>niebieski</strong> (selektor elementu: 0-0-1)</p>
+                <p class="walczacy">Ten paragraf jest <strong>zielony</strong> (klasa: 0-1-0 wygrywa nad elementem)</p>
+                <p class="walczacy" id="zwyciezca">Ten paragraf jest <strong>czerwony</strong> (ID: 1-0-0 wygrywa nad klasą)</p>
+            </div>
+
+            <table class="score-table">
+                <tr><th>Selektor</th><th>Przykład</th><th>Punkty</th></tr>
+                <tr><td>Inline style</td><td><code>style="..."</code></td><td class="pts">1-0-0-0</td></tr>
+                <tr><td>ID</td><td><code>#special</code></td><td class="pts">0-1-0-0</td></tr>
+                <tr><td>Klasa / pseudoklasa</td><td><code>.card</code>, <code>:hover</code></td><td class="pts">0-0-1-0</td></tr>
+                <tr><td>Element / pseudoelement</td><td><code>p</code>, <code>::before</code></td><td class="pts">0-0-0-1</td></tr>
+                <tr><td><code>!important</code></td><td><code>color: red !important</code></td><td class="pts">∞ (unikaj!)</td></tr>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <strong>Zadanie:</strong>
+            <ol style="margin-top: 8px; padding-left: 20px;">
+                <li>Dodaj do walczącego paragrafu <code>style="color: purple"</code> — co wygra?</li>
+                <li>Do selektora elementu dodaj <code>!important</code> — kto teraz wygrywa?</li>
+                <li>Stwórz selektor <code>nav.main-nav > a.active</code> — ile punktów specyficzności?</li>
+            </ol>
+        </div>
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+</body>
+</html>

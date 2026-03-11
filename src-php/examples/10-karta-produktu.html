@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 10 — Karta produktu</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f1f5f9; color: #333; line-height: 1.6; padding: 40px 20px; }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 { color: #1e40af; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+
+        /* ===== PRODUCT GRID ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 600px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 900px) {
+            .product-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* ===== KARTA PRODUKTU ===== */
+        .karta {
+            /* Semantyczny tag: <article> */
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s, box-shadow 0.25s;
+            border: 1px solid #e2e8f0;
+        }
+        .karta:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Badge "Nowość" */
+        .karta-img {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        .karta-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .karta:hover .karta-img img {
+            transform: scale(1.05);
+        }
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge.new { background: #10b981; }
+        .badge.sale { background: #ef4444; }
+
+        .karta-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .karta-kategoria {
+            color: #94a3b8;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .karta-body h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        .karta-body .opis {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .cena-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .cena {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+        .cena-stara {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        /* Ocena gwiazdkowa — pure CSS */
+        .stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 16px;
+        }
+        .star { color: #fbbf24; font-size: 1rem; }
+        .star.empty { color: #e2e8f0; }
+
+        .btn-kup {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            /* margin-top: auto — klucz! Przycisk ZAWSZE na dole karty */
+            margin-top: auto;
+        }
+        .btn-kup:hover { background: #1e3a8a; }
+
+        .info-box { background: #eff6ff; border-left: 4px solid #1e40af; padding: 16px; margin: 30px 0; border-radius: 0 8px 8px 0; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 3px; font-size: 0.85em; color: #7c3aed; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ćwiczenie 10: Karta produktu</h1>
+        <p class="subtitle">Semantyczny HTML5 + Flexbox + responsywny Grid + animacje CSS</p>
+
+        <div class="product-grid">
+            <!-- KARTA 1 -->
+            <article class="karta">
+                <div class="karta-img">
+                    <img src="https://picsum.photos/400/300?random=1" alt="Laptop ThinkPad X1 Carbon">
+                    <span class="badge new">Nowość</span>
+                </div>
+                <div class="karta-body">
+                    <span class="karta-kategoria">Laptopy</span>
+                    <h3>ThinkPad X1 Carbon Gen 12</h3>
+                    <p class="opis">Ultrabook biznesowy, 14" IPS, Intel Core Ultra 7, 32GB RAM, 1TB SSD.</p>
+                    <div class="stars">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                    </div>
+                    <div class="cena-row">
+                        <span class="cena">5 499 zł</span>
+                    </div>
+                    <button class="btn-kup">Dodaj do koszyka</button>
+                </div>
+            </article>
+
+            <!-- KARTA 2 -->
+            <article class="karta">
+                <div class="karta-img">
+                    <img src="https://picsum.photos/400/300?random=2" alt="Monitor Dell 27">
+                    <span class="badge sale">-20%</span>
+                </div>
+                <div class="karta-body">
+                    <span class="karta-kategoria">Monitory</span>
+                    <h3>Dell UltraSharp 27" 4K</h3>
+                    <p class="opis">Monitor IPS 4K, 99% sRGB, USB-C z ładowaniem 90W. Idealny do pracy.</p>
+                    <div class="stars">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+                    </div>
+                    <div class="cena-row">
+                        <span class="cena">1 899 zł</span>
+                        <span class="cena-stara">2 399 zł</span>
+                    </div>
+                    <button class="btn-kup">Dodaj do koszyka</button>
+                </div>
+            </article>
+
+            <!-- KARTA 3 -->
+            <article class="karta">
+                <div class="karta-img">
+                    <img src="https://picsum.photos/400/300?random=3" alt="Słuchawki Sony WH-1000XM5">
+                </div>
+                <div class="karta-body">
+                    <span class="karta-kategoria">Audio</span>
+                    <h3>Sony WH-1000XM5</h3>
+                    <p class="opis">Słuchawki nauszne z aktywną redukcją szumów. 30h baterii.</p>
+                    <div class="stars">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                    </div>
+                    <div class="cena-row">
+                        <span class="cena">1 499 zł</span>
+                    </div>
+                    <button class="btn-kup">Dodaj do koszyka</button>
+                </div>
+            </article>
+
+            <!-- KARTA 4 -->
+            <article class="karta">
+                <div class="karta-img">
+                    <img src="https://picsum.photos/400/300?random=4" alt="Klawiatura mechaniczna">
+                    <span class="badge new">Nowość</span>
+                </div>
+                <div class="karta-body">
+                    <span class="karta-kategoria">Peryferia</span>
+                    <h3>Keychron Q1 Pro</h3>
+                    <p class="opis">Klawiatura mechaniczna 75%, hot-swap, aluminiowa obudowa, Bluetooth.</p>
+                    <div class="stars">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+                    </div>
+                    <div class="cena-row">
+                        <span class="cena">849 zł</span>
+                    </div>
+                    <button class="btn-kup">Dodaj do koszyka</button>
+                </div>
+            </article>
+
+            <!-- KARTA 5 — krótki opis (test wyrównania przycisków) -->
+            <article class="karta">
+                <div class="karta-img">
+                    <img src="https://picsum.photos/400/300?random=5" alt="Myszka">
+                </div>
+                <div class="karta-body">
+                    <span class="karta-kategoria">Peryferia</span>
+                    <h3>Logitech MX Master 3S</h3>
+                    <p class="opis">Ergonomiczna myszka bezprzewodowa.</p>
+                    <div class="stars">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                    </div>
+                    <div class="cena-row">
+                        <span class="cena">449 zł</span>
+                    </div>
+                    <button class="btn-kup">Dodaj do koszyka</button>
+                </div>
+            </article>
+
+            <!-- KARTA 6 -->
+            <article class="karta">
+                <div class="karta-img">
+                    <img src="https://picsum.photos/400/300?random=6" alt="Webcam">
+                    <span class="badge sale">-30%</span>
+                </div>
+                <div class="karta-body">
+                    <span class="karta-kategoria">Peryferia</span>
+                    <h3>Elgato Facecam Pro</h3>
+                    <p class="opis">Kamera 4K60 do wideokonferencji i streamingu. Obiektyw Sony STARVIS.</p>
+                    <div class="stars">
+                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+                    </div>
+                    <div class="cena-row">
+                        <span class="cena">699 zł</span>
+                        <span class="cena-stara">999 zł</span>
+                    </div>
+                    <button class="btn-kup">Dodaj do koszyka</button>
+                </div>
+            </article>
+        </div>
+
+        <div class="info-box">
+            <strong>Kluczowe techniki użyte w tym przykładzie:</strong>
+            <ul style="margin-top: 8px; padding-left: 20px;">
+                <li><code>&lt;article&gt;</code> — semantyczny tag (SEO + a11y)</li>
+                <li><code>object-fit: cover</code> — obraz proporcjonalnie wypełnia kontener</li>
+                <li><code>flex-direction: column</code> + <code>flex: 1</code> — karta rozciąga się na pełną wysokość</li>
+                <li><code>margin-top: auto</code> na przycisku — zawsze na dole, niezależnie od długości tekstu</li>
+                <li><code>transform: translateY(-6px)</code> — efekt unoszenia przy hover</li>
+                <li><code>transition</code> — płynne animacje</li>
+                <li>Grid <code>repeat(auto-fill, ...)</code> lub media queries — responsywność</li>
+            </ul>
+        </div>
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+</body>
+</html>

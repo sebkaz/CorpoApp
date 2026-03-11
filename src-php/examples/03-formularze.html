@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenie 3 — Formularze HTML5</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #333; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #1e40af; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+        
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .form-card h2 {
+            color: #1e40af;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        label .hint {
+            font-weight: normal;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            margin-bottom: 16px;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        /* Walidacja CSS — style dla poprawnych/niepoprawnych pól */
+        input:valid { border-color: #10b981; }
+        input:invalid:not(:placeholder-shown) { border-color: #ef4444; }
+
+        .row { display: flex; gap: 16px; }
+        .row > * { flex: 1; }
+
+        button[type="submit"] {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+        button[type="submit"]:hover { background: #1e3a8a; }
+
+        .type-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .type-demo .field label {
+            font-family: monospace;
+            color: #7c3aed;
+            font-size: 0.85rem;
+        }
+
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid #0066cc;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            color: #7c3aed;
+        }
+
+        .range-output {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ćwiczenie 3: Formularze HTML5</h1>
+        <p class="subtitle">Walidacja bez jednej linii JavaScriptu</p>
+
+        <!-- ===== FORMULARZ REJESTRACJI ===== -->
+        <div class="form-card">
+            <h2>📋 Formularz rejestracji</h2>
+            <p style="color: #64748b; margin-bottom: 20px;">
+                Spróbuj wysłać formularz z pustymi lub nieprawidłowymi danymi — przeglądarka sama pokaże błędy.
+            </p>
+
+            <form action="/add.php" method="POST" id="registration-form">
+
+                <div class="row">
+                    <div>
+                        <label for="imie">Imię <span class="hint">(wymagane)</span></label>
+                        <input type="text" id="imie" name="imie" required 
+                               placeholder="Jan" minlength="2" maxlength="50">
+                    </div>
+                    <div>
+                        <label for="nazwisko">Nazwisko <span class="hint">(wymagane)</span></label>
+                        <input type="text" id="nazwisko" name="nazwisko" required 
+                               placeholder="Kowalski">
+                    </div>
+                </div>
+
+                <label for="email">E-mail <span class="hint">(walidacja wbudowana)</span></label>
+                <input type="email" id="email" name="email" required 
+                       placeholder="jan.kowalski@wat.edu.pl">
+
+                <label for="haslo">Hasło <span class="hint">(min. 8 znaków)</span></label>
+                <input type="password" id="haslo" name="haslo" required 
+                       minlength="8" placeholder="Minimum 8 znaków">
+
+                <div class="row">
+                    <div>
+                        <label for="wiek">Wiek <span class="hint">(18–120)</span></label>
+                        <input type="number" id="wiek" name="wiek" 
+                               min="18" max="120" placeholder="25">
+                    </div>
+                    <div>
+                        <label for="data">Data urodzenia</label>
+                        <input type="date" id="data" name="data_urodzenia">
+                    </div>
+                </div>
+
+                <label for="telefon">Telefon <span class="hint">(format: 9 cyfr)</span></label>
+                <input type="tel" id="telefon" name="telefon" 
+                       pattern="[0-9]{9}" placeholder="123456789"
+                       title="Podaj 9 cyfr numeru telefonu">
+
+                <label for="kod">Kod pocztowy <span class="hint">(format: 00-000)</span></label>
+                <input type="text" id="kod" name="kod_pocztowy"
+                       pattern="[0-9]{2}-[0-9]{3}" placeholder="00-950"
+                       title="Format: 00-000 (np. 00-950)">
+
+                <label for="strona">Strona WWW <span class="hint">(walidacja URL)</span></label>
+                <input type="url" id="strona" name="strona" 
+                       placeholder="https://mojprojekt.pl">
+
+                <button type="submit">Zarejestruj się</button>
+            </form>
+        </div>
+
+        <!-- ===== DEMO NOWYCH TYPÓW INPUT ===== -->
+        <div class="form-card">
+            <h2>🎛️ Nowe typy input w HTML5</h2>
+            <p style="color: #64748b; margin-bottom: 20px;">
+                Każdy z tych typów ma wbudowany widget przeglądarki — bez bibliotek JS.
+            </p>
+
+            <div class="type-demo">
+                <div class="field">
+                    <label>type="color"</label>
+                    <input type="color" value="#1e40af">
+                </div>
+                <div class="field">
+                    <label>type="date"</label>
+                    <input type="date">
+                </div>
+                <div class="field">
+                    <label>type="time"</label>
+                    <input type="time">
+                </div>
+                <div class="field">
+                    <label>type="datetime-local"</label>
+                    <input type="datetime-local">
+                </div>
+                <div class="field">
+                    <label>type="month"</label>
+                    <input type="month">
+                </div>
+                <div class="field">
+                    <label>type="week"</label>
+                    <input type="week">
+                </div>
+                <div class="field">
+                    <label>type="search"</label>
+                    <input type="search" placeholder="Szukaj...">
+                </div>
+                <div class="field">
+                    <label>type="range"</label>
+                    <input type="range" id="suwak" min="0" max="100" value="50"
+                           oninput="document.getElementById('suwak-val').textContent = this.value">
+                    <p class="range-output" id="suwak-val">50</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LISTA DATALIST ===== -->
+        <div class="form-card">
+            <h2>📃 Datalist — autocomplete bez JS</h2>
+            <label for="kierunek">Wybierz kierunek studiów:</label>
+            <input type="text" id="kierunek" list="kierunki" placeholder="Zacznij pisać...">
+            <datalist id="kierunki">
+                <option value="Informatyka">
+                <option value="Cyberbezpieczeństwo">
+                <option value="Elektronika">
+                <option value="Mechatronika">
+                <option value="Kryptologia">
+                <option value="Geodezja">
+                <option value="Budownictwo">
+            </datalist>
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ Pamiętaj z Wykładu 1:</strong> Walidacja po stronie klienta (HTML/JS) to wygoda
+            dla użytkownika. Walidacja po stronie serwera to <strong>bezpieczeństwo</strong>.
+            Ktoś może obejść HTML i wysłać dowolne dane przez Postman.
+        </div>
+
+        <div class="info-box">
+            <strong>Zadanie:</strong>
+            <ol style="margin-top: 8px; padding-left: 20px;">
+                <li>Spróbuj wysłać formularz rejestracji z pustym e-mailem — co pokaże przeglądarka?</li>
+                <li>Wpisz kod pocztowy w złym formacie (np. "12345") — co się stanie?</li>
+                <li>Dodaj pole <code>type="file"</code> z atrybutem <code>accept="image/*"</code></li>
+                <li>Dodaj atrybut <code>autocomplete="off"</code> do pola hasła</li>
+            </ol>
+        </div>
+
+        <p><a href="/wyklad3.html">← Powrót do listy ćwiczeń</a></p>
+    </div>
+</body>
+</html>
