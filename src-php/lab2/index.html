@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Jan Kowalski</title>
+    <!--
+        ╔══════════════════════════════════════════════════════════╗
+        ║  LABORATORIUM 2: HTML + CSS                             ║
+        ║  Cel: Ostylować portfolio z Lab 1 używając CSS           ║
+        ║  Flexbox, Grid, responsywność, hover, transitions       ║
+        ╚══════════════════════════════════════════════════════════╝
+        
+        ZADANIA:
+        1. Przeanalizuj style w pliku style.css — każda sekcja opisana
+        2. Zmień paletę kolorów (zmienne CSS na górze pliku)
+        3. Dodaj animację hover na kartach projektów
+        4. Zmodyfikuj grid: 1 kolumna mobile → 2 tablet → 3 desktop
+        5. Dodaj dark mode przez @media (prefers-color-scheme: dark)
+    -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== NAWIGACJA ===== -->
+    <nav class="navbar">
+        <a href="#" class="logo">JK<span>.dev</span></a>
+        <div class="nav-links">
+            <a href="#o-mnie">O mnie</a>
+            <a href="#umiejetnosci">Umiejętności</a>
+            <a href="#projekty">Projekty</a>
+            <a href="#kontakt" class="btn btn-nav">Kontakt</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <div class="hero-content">
+            <p class="hero-badge">Student WAT — Informatyka</p>
+            <h1>Cześć, jestem <span class="accent">Jan Kowalski</span></h1>
+            <p class="hero-desc">Tworzę aplikacje webowe, interesuję się cyberbezpieczeństwem 
+               i konteneryzacją. Szukam stażu na lato 2026.</p>
+            <div class="hero-buttons">
+                <a href="#projekty" class="btn btn-primary">Moje projekty</a>
+                <a href="#kontakt" class="btn btn-outline">Napisz do mnie</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== O MNIE ===== -->
+        <section id="o-mnie" class="section">
+            <h2 class="section-title">O mnie</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Jestem studentem trzeciego roku Informatyki na Wojskowej Akademii Technicznej. 
+                       Od dwóch lat rozwijam się w kierunku full-stack web developmentu.</p>
+                    <p>Aktualnie uczę się architektury mikroserwisowej i orkiestracji kontenerów 
+                       z Dockerem i Kubernetes.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-number">3+</span>
+                        <span class="stat-label">Lata programowania</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Ukończonych projektów</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4.5</span>
+                        <span class="stat-label">Średnia ocen</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== UMIEJĘTNOŚCI ===== -->
+        <section id="umiejetnosci" class="section section-alt">
+            <h2 class="section-title">Umiejętności</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>Frontend</h3>
+                    <p>HTML5, CSS3, JavaScript, React</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Backend</h3>
+                    <p>PHP, Python, Node.js, REST API</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>Bazy danych</h3>
+                    <p>MySQL, PostgreSQL, MongoDB</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐳</div>
+                    <h3>DevOps</h3>
+                    <p>Docker, Git, Linux, CI/CD</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJEKTY ===== -->
+        <section id="projekty" class="section">
+            <h2 class="section-title">Projekty</h2>
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <div class="project-img">📢</div>
+                    <div class="project-body">
+                        <span class="project-tag">PHP + MySQL</span>
+                        <h3>CorpoApp — Tablica ogłoszeń</h3>
+                        <p>Wewnętrzna tablica ogłoszeń z formularzem, bazą danych i Dockerem.</p>
+                        <div class="project-links">
+                            <a href="/" class="btn btn-sm">Live demo</a>
+                            <a href="#" class="btn btn-sm btn-ghost">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img" style="background: linear-gradient(135deg, #10b981, #0ea5e9);">🧮</div>
+                    <div class="project-body">
+                        <span class="project-tag">JavaScript</span>
+                        <h3>Kalkulator BMI</h3>
+                        <p>Kalkulator wskaźnika BMI z walidacją formularza i dynamicznym wynikiem.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm">Live demo</a>
+                            <a href="#" class="btn btn-sm btn-ghost">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">🔍</div>
+                    <div class="project-body">
+                        <span class="project-tag">Python</span>
+                        <h3>Skaner portów</h3>
+                        <p>Narzędzie CLI do skanowania otwartych portów w sieci lokalnej.</p>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-ghost">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===== KONTAKT ===== -->
+        <section id="kontakt" class="section section-alt">
+            <h2 class="section-title">Kontakt</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Napisz do mnie</h3>
+                    <p>Chętnie porozmawiam o projektach, stażach lub współpracy.</p>
+                    <ul class="contact-list">
+                        <li>📧 jan@wat.edu.pl</li>
+                        <li>🐙 github.com/jankowalski</li>
+                        <li>💼 linkedin.com/in/jankowalski</li>
+                    </ul>
+                </div>
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="imie">Imię</label>
+                            <input type="text" id="imie" name="imie" required placeholder="Anna">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required placeholder="anna@example.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="wiadomosc">Wiadomość</label>
+                        <textarea id="wiadomosc" name="wiadomosc" rows="5" required 
+                                  placeholder="Treść wiadomości..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Wyślij wiadomość</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Jan Kowalski — Laboratorium 2: HTML + CSS</p>
+    </footer>
+
+</body>
+</html>

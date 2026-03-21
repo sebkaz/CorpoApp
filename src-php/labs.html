@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratoria — Aplikacje internetowe</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 40px 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { font-size: 2.2rem; margin-bottom: 4px; }
+        .sub { color: #94a3b8; margin-bottom: 40px; }
+        .grid { display: grid; gap: 16px; }
+        a.card { display: flex; align-items: center; gap: 20px; background: #1e293b; border-radius: 12px; padding: 24px; text-decoration: none; color: inherit; border-left: 4px solid #334155; transition: all 0.2s; }
+        a.card:hover { transform: translateX(4px); border-left-color: #0ea5e9; box-shadow: 0 4px 20px rgba(14,165,233,0.1); }
+        .num { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; flex-shrink: 0; }
+        .card h3 { font-size: 1rem; margin-bottom: 4px; color: #f1f5f9; }
+        .card p { font-size: 0.85rem; color: #94a3b8; }
+        .tag { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-weight: 600; margin-right: 6px; }
+        .links { margin-top: 16px; font-size: 0.8rem; }
+        .links a { color: #0ea5e9; margin-right: 16px; }
+
+        .c1 .num { background: #1e40af20; color: #60a5fa; }
+        .c2 .num { background: #7c3aed20; color: #a78bfa; }
+        .c3 .num { background: #0ea5e920; color: #38bdf8; }
+        .c4 .num { background: #f59e0b20; color: #fbbf24; }
+        .c5 .num { background: #10b98120; color: #34d399; }
+        .c6 .num { background: #ef444420; color: #f87171; }
+        .c1 { border-left-color: #1e40af; }
+        .c2 { border-left-color: #7c3aed; }
+        .c3 { border-left-color: #0ea5e9; }
+        .c4 { border-left-color: #f59e0b; }
+        .c5 { border-left-color: #10b981; }
+        .c6 { border-left-color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p style="color: #0ea5e9; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">Aplikacje internetowe — WAT</p>
+        <h1>Laboratoria</h1>
+        <p class="sub">Każde laboratorium to osobny folder. Progresja: HTML → CSS → Bootstrap → PHP → Baza danych → JavaScript</p>
+
+        <div class="grid">
+            <a href="/lab1/" class="card c1">
+                <div class="num">1</div>
+                <div>
+                    <h3>Czysty HTML5</h3>
+                    <p>Struktura dokumentu, semantyka, formularze, tabele. Zero stylowania — liczy się poprawność.</p>
+                    <span class="tag" style="background: #1e40af30; color: #60a5fa;">HTML</span>
+                </div>
+            </a>
+
+            <a href="/lab2/" class="card c2">
+                <div class="num">2</div>
+                <div>
+                    <h3>HTML + CSS</h3>
+                    <p>Portfolio z Flexbox, Grid, responsive, transitions, hover. Zewnętrzny plik style.css.</p>
+                    <span class="tag" style="background: #1e40af30; color: #60a5fa;">HTML</span>
+                    <span class="tag" style="background: #7c3aed30; color: #a78bfa;">CSS</span>
+                </div>
+            </a>
+
+            <a href="/lab3/" class="card c3">
+                <div class="num">3</div>
+                <div>
+                    <h3>Bootstrap</h3>
+                    <p>To samo portfolio z Bootstrap 5. Porównaj ile CSS trzeba napisać samemu vs framework.</p>
+                    <span class="tag" style="background: #0ea5e920; color: #38bdf8;">Bootstrap</span>
+                </div>
+            </a>
+
+            <a href="/lab4/" class="card c4">
+                <div class="num">4</div>
+                <div>
+                    <h3>PHP — strony dynamiczne</h3>
+                    <p>Zmienne, warunki, pętle, $_GET, filtrowanie. Dane w tablicach PHP (bez bazy).</p>
+                    <span class="tag" style="background: #f59e0b30; color: #fbbf24;">PHP</span>
+                </div>
+            </a>
+
+            <a href="/lab5/" class="card c5">
+                <div class="num">5</div>
+                <div>
+                    <h3>PHP + baza danych (PDO)</h3>
+                    <p>CRUD na produktach, Prepared Statements, formularz dodawania i usuwania.</p>
+                    <span class="tag" style="background: #f59e0b30; color: #fbbf24;">PHP</span>
+                    <span class="tag" style="background: #10b98130; color: #34d399;">MySQL</span>
+                </div>
+            </a>
+
+            <a href="/lab6/" class="card c6">
+                <div class="num">6</div>
+                <div>
+                    <h3>JavaScript + Fetch API</h3>
+                    <p>SPA bez przeładowania. fetch() → JSON API → DOM. Log żądań HTTP na żywo.</p>
+                    <span class="tag" style="background: #ef444430; color: #f87171;">JavaScript</span>
+                    <span class="tag" style="background: #f59e0b30; color: #fbbf24;">PHP API</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="links" style="margin-top: 30px;">
+            <a href="/">📢 Tablica ogłoszeń (index.php)</a>
+            <a href="/wyklad3.html">📖 Ćwiczenia z wykładu 3</a>
+            <a href="http://localhost:8080" target="_blank">🗄️ phpMyAdmin</a>
+        </div>
+    </div>
+</body>
+</html>

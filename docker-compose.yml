@@ -2,6 +2,7 @@ services:
   # 1. Baza danych (MySQL)
   db:
     image: mysql:8.0
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: cms_db
@@ -9,12 +10,12 @@ services:
       - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
-      # Automatyczne załadowanie tabeli z pliku init.sql
       - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
 
-  # 2. phpMyAdmin (do podglądu dla studentów pod localhost:8080)
+  # 2. phpMyAdmin (podgląd bazy pod localhost:8080)
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
+    platform: linux/amd64
     ports:
       - "8080:80"
     environment:
@@ -23,19 +24,20 @@ services:
     depends_on:
       - db
 
-  # 3. Serwer PHP (dostępny pod localhost:8000)
+  # 3. Serwer PHP (localhost:8000)
+  #    src-php/ → /var/www/html  (DocumentRoot Apache)
+  #    Laboratoria: localhost:8000/lab1/ , /lab2/ , ... /lab6/
   php_app:
     build: ./docker/php
     ports:
       - "8000:80"
     volumes:
-      # Mapujemy folder public i src-php do wewnątrz kontenera
       - ./public:/var/www/html/public
       - ./src-php:/var/www/html
     depends_on:
       - db
 
-  # 4. Serwer Node.js (dostępny pod localhost:3000)
+  # 4. Serwer Node.js (localhost:3000)
   node_app:
     image: node:20
     working_dir: /app
@@ -43,7 +45,6 @@ services:
       - ./src-node:/app
     ports:
       - "3000:3000"
-    # Domyślne polecenie (będzie nadpisane, gdy zaczniecie pisać kod)
     command: tail -f /dev/null
     depends_on:
       - db
