@@ -1,0 +1,5 @@
+Anna;Karotka;35
+Jacek;Marchewa;34
+Adam;Nieuczek;22
+Małgorzata;Pieczarka;40
+Estera;Samowar;27

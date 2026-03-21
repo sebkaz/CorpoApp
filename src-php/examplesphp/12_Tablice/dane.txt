@@ -1,0 +1,5 @@
+Anna;Karotka;+4
+Jacek;Marchewa;3
+Adam;Nieuczek;2
+Małgorzata;Pieczarka;5
+Estera;Samowar;-4

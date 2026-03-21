@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przykłady PHP — Aplikacje internetowe</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 40px 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { font-size: 2.2rem; margin-bottom: 4px; }
+        .sub { color: #94a3b8; margin-bottom: 10px; }
+        .badge { display: inline-block; background: #f59e0b; color: #0f172a; font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 4px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .info { background: #1e293b; border-radius: 8px; padding: 14px 18px; margin-bottom: 30px; font-size: 0.85rem; color: #94a3b8; line-height: 1.6; }
+        .info code { background: #334155; padding: 2px 6px; border-radius: 4px; color: #f59e0b; font-size: 0.8rem; }
+        .section-title { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 8px; }
+        .section-title .num { background: #334155; color: #94a3b8; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+        a.card { display: block; background: #1e293b; border-radius: 10px; padding: 18px; text-decoration: none; color: inherit; border-left: 3px solid #334155; transition: all 0.2s; }
+        a.card:hover { transform: translateX(3px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        a.card h3 { font-size: 0.95rem; color: #f1f5f9; margin-bottom: 4px; }
+        a.card p { font-size: 0.8rem; color: #64748b; line-height: 1.4; }
+        a.card .file { font-family: monospace; font-size: 0.7rem; color: #475569; margin-top: 6px; }
+        .s1 a.card { border-left-color: #3b82f6; } .s2 a.card { border-left-color: #8b5cf6; }
+        .s3 a.card { border-left-color: #06b6d4; } .s4 a.card { border-left-color: #10b981; }
+        .s5 a.card { border-left-color: #f59e0b; } .s6 a.card { border-left-color: #ef4444; }
+        .s7 a.card { border-left-color: #ec4899; } .s8 a.card { border-left-color: #6366f1; }
+        .s9 a.card { border-left-color: #14b8a6; } .s10 a.card { border-left-color: #f97316; }
+        .s11 a.card { border-left-color: #a855f7; } .s12 a.card { border-left-color: #e11d48; }
+        .multi { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+        .multi span { background: #334155; color: #94a3b8; font-size: 0.65rem; padding: 1px 6px; border-radius: 3px; font-family: monospace; }
+        .tasks { background: #1e293b; border-radius: 10px; padding: 18px; margin: 12px 0; border-left: 3px solid #f59e0b; }
+        .tasks h3 { color: #f59e0b; font-size: 0.9rem; margin-bottom: 8px; }
+        .tasks ol { padding-left: 20px; font-size: 0.8rem; color: #94a3b8; line-height: 1.8; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="badge">Wykład 4 — Przykłady PHP</div>
+    <h1>Przykłady PHP</h1>
+    <p class="sub">Od phpinfo() do klas i bazy danych — krok po kroku</p>
+    <div class="info">
+        📁 Pliki w <code>src-php/examplesphp/</code> → otwierasz <code>localhost:8000/examplesphp/PLIK.php</code><br>
+        Wieloplikowe przykłady w podfolderach: <code>localhost:8000/examplesphp/9_post_basic/</code>
+    </div>
+
+    <p class="section-title"><span class="num">1</span> Podstawy PHP</p>
+    <div class="grid s1">
+        <a href="1_info.php" class="card"><h3>phpinfo()</h3><p>Konfiguracja serwera — wersja, moduły, ustawienia.</p><div class="file">1_info.php</div></a>
+        <a href="2_echo.php" class="card"><h3>echo i komentarze</h3><p>Wypisywanie tekstu i HTML z PHP. Trzy typy komentarzy.</p><div class="file">2_echo.php</div></a>
+        <a href="3_Date.php" class="card"><h3>Data i godzina</h3><p>Funkcja date() — formatowanie daty serwera.</p><div class="file">3_Date.php</div></a>
+    </div>
+
+    <p class="section-title"><span class="num">2</span> Include i Require</p>
+    <div class="grid s2">
+        <a href="4_include2.php" class="card"><h3>include</h3><p>Dołączanie pliku. Brak pliku → warning, skrypt działa dalej.</p><div class="multi"><span>4_include.php</span><span>4_include2.php</span></div></a>
+        <a href="4_required.php" class="card"><h3>require</h3><p>Dołączanie pliku. Brak pliku → fatal error, skrypt się zatrzymuje.</p><div class="file">4_required.php</div></a>
+    </div>
+
+    <p class="section-title"><span class="num">3</span> Zmienne, stałe, łańcuchy</p>
+    <div class="grid s3">
+        <a href="5_1_zmienne.php" class="card"><h3>Zmienne i typy</h3><p>int, float, string. Konkatenacja kropką. Cudzysłowy vs apostrofy.</p><div class="file">5_1_zmienne.php</div></a>
+        <a href="5_2_stale.php" class="card"><h3>Stałe — define()</h3><p>Stała nie zmienia wartości. define('Pi', 3.14)</p><div class="file">5_2_stale.php</div></a>
+        <a href="5_3_lancuchy.php" class="card"><h3>Łańcuchy znaków</h3><p>strlen(), strtoupper(), konkatenacja zmiennych.</p><div class="file">5_3_lancuchy.php</div></a>
+        <a href="5_4_heredoc.php" class="card"><h3>Heredoc</h3><p>Wieloliniowy tekst: &lt;&lt;&lt;ID1 ... ID1;</p><div class="file">5_4_heredoc.php</div></a>
+    </div>
+
+    <p class="section-title"><span class="num">4</span> Operatory</p>
+    <div class="grid s4">
+        <a href="6_1_operacje.php" class="card"><h3>Operacje arytmetyczne</h3><p>Obwód, pole, objętość kuli ze zmiennych.</p><div class="file">6_1_operacje.php</div></a>
+        <a href="6_2_zwiekszanie.php" class="card"><h3>Inkrementacja ++</h3><p>$x++ vs ++$x — kiedy zmienia się wartość?</p><div class="file">6_2_zwiekszanie.php</div></a>
+    </div>
+
+    <p class="section-title"><span class="num">5</span> Instrukcje warunkowe</p>
+    <div class="grid s5">
+        <a href="7_1_if.php" class="card"><h3>if / else</h3><p>Parzysta czy nieparzysta? Operator modulo %.</p><div class="file">7_1_if.php</div></a>
+        <a href="7_2_operator_warunkowy.php" class="card"><h3>Operator trójargumentowy</h3><p>(warunek) ? 'tak' : 'nie' — if bez if.</p><div class="file">7_2_operator_warunkowy.php</div></a>
+    </div>
+
+    <p class="section-title"><span class="num">6</span> Dane z URL — $_GET</p>
+    <div class="grid s6">
+        <a href="8_1_dane_do_programu.php?promien=5" class="card"><h3>$_GET z paska adresu</h3><p>Wpisz ?promien=5 w URL. PHP czyta ze zmiennej $_GET.</p><div class="file">8_1_dane_do_programu.php</div></a>
+        <a href="8_2_1_GET.php" class="card"><h3>Formularz GET</h3><p>Formularz z polem promienia. isset() sprawdza dane.</p><div class="file">8_2_1_GET.php</div></a>
+        <a href="8_get_mvc/8_2_2_GET_kontroler.php" class="card"><h3>GET — Widok + Kontroler</h3><p>Kontroler decyduje, widok wyświetla.</p><div class="multi"><span>8_2_2_GET_kontroler.php</span><span>strona.html.php</span></div></a>
+    </div>
+
+    <p class="section-title"><span class="num">7</span> Formularze — $_POST</p>
+    <div class="grid s7">
+        <a href="9_post_basic/" class="card"><h3>POST — podstawowy</h3><p>Zamówienie → $_POST. Stałe, obliczenia, number_format().</p><div class="multi"><span>index.html</span><span>zamowienie.php</span></div></a>
+        <a href="9_post_select/" class="card"><h3>POST + select + switch</h3><p>Formularz z &lt;select&gt;. Obsługa: if/elseif i switch/case.</p><div class="multi"><span>index.html</span><span>zamowienie.php</span></div></a>
+        <a href="9_post_mvc/" class="card"><h3>POST — Widok + Kontroler</h3><p>Jeden index.php jako kontroler. Formularz i wynik w osobnych plikach.</p><div class="multi"><span>index.php</span><span>form.html.php</span><span>zamowienie.html.php</span></div></a>
+        <a href="9_post_file/" class="card"><h3>POST + zapis do pliku</h3><p>fopen(), fwrite(), fclose(). Lista zamówień z pliku .txt.</p><div class="multi"><span>index.html</span><span>zamowienie.php</span><span>zamowienia.php</span></div></a>
+    </div>
+
+    <p class="section-title"><span class="num">8</span> Pętle</p>
+    <div class="grid s8">
+        <a href="10_1_petle.php" class="card"><h3>for, while, do...while</h3><p>Trzy rodzaje pętli — ta sama operacja, trzy zapisy.</p><div class="file">10_1_petle.php</div></a>
+        <a href="10_2_domek.php" class="card"><h3>Rysowanie domku ★</h3><p>Zagnieżdżone pętle for. Formularz podaje n → domek z gwiazdek.</p><div class="file">10_2_domek.php</div></a>
+        <a href="10_3_petle_srednia.php" class="card"><h3>Średnia z ocen</h3><p>Pętla generuje 10 pól. PHP liczy średnią z wpisanych ocen.</p><div class="file">10_3_petle_srednia.php</div></a>
+    </div>
+
+    <p class="section-title"><span class="num">9</span> Tablice</p>
+    <div class="grid s9">
+        <a href="12_1_tablicadef.php" class="card"><h3>Definicja tablicy</h3><p>array() z liczbami i stringami. Pętla for + indeksy.</p><div class="file">12_1_tablicadef.php</div></a>
+        <a href="12_2_1_tablice.php" class="card"><h3>Tablica z pliku (surowa)</h3><p>file('dane.txt') — czyta plik do tablicy wierszy.</p><div class="multi"><span>12_2_1_tablice.php</span><span>dane.txt</span></div></a>
+        <a href="12_2_2_tablice.php" class="card"><h3>Tablica z pliku + explode</h3><p>explode(';', $wiersz) — rozdziela na kolumny.</p><div class="multi"><span>12_2_2_tablice.php</span><span>dane.txt</span></div></a>
+        <a href="12_2_foreach.php" class="card"><h3>foreach + $_SERVER</h3><p>foreach ($tab as $k =&gt; $v) — tablica asocjacyjna.</p><div class="file">12_2_foreach.php</div></a>
+        <a href="12_3_kalendarz.php" class="card"><h3>Kalendarz (select)</h3><p>Dynamiczny formularz: miesiące, dni, lata z tablic PHP.</p><div class="file">12_3_kalendarz.php</div></a>
+        <a href="12_4_count.php" class="card"><h3>count()</h3><p>Zliczanie wyrazów w tekście.</p><div class="file">12_4_count.php</div></a>
+        <a href="12_5_explode.php" class="card"><h3>explode()</h3><p>CSV ręcznie: "Marcin,Wesel,Bielsko" → tablica.</p><div class="file">12_5_explode.php</div></a>
+        <a href="12_6_implode.php" class="card"><h3>implode()</h3><p>Odwrotność explode: tablica → string.</p><div class="file">12_6_implode.php</div></a>
+        <a href="12_7_liczby_losowe.php" class="card"><h3>rand()</h3><p>Losowa liczba z zakresu. Odśwież → nowa wartość.</p><div class="file">12_7_liczby_losowe.php</div></a>
+    </div>
+
+    <p class="section-title"><span class="num">10</span> Funkcje</p>
+    <div class="grid s10">
+        <a href="13_funkcje/13_1_funkcjaDataF.php" class="card"><h3>Definiowanie funkcji</h3><p>function DataF(), function wyswietl($a, $b). Include pliku z funkcjami.</p><div class="multi"><span>13_1_funkcjaDataF.php</span><span>13_2_FunkcjaDataF2.php</span></div></a>
+        <a href="13_funkcje/13_3_podprogramy.php" class="card"><h3>Funkcja OcenaZaPunkty</h3><p>Switch w funkcji. Czyta dane2.txt, zamienia punkty na oceny.</p><div class="multi"><span>13_3_podprogramy.php</span><span>dane2.txt</span></div></a>
+    </div>
+
+    <p class="section-title"><span class="num">11</span> Walidacja formularzy (MVC + regex)</p>
+    <div class="grid s11">
+        <a href="14_darowizna/" class="card"><h3>Formularz darowizny</h3><p>Kontroler waliduje (preg_match, htmlspecialchars), widoki wyświetlają wynik lub błąd.</p><div class="multi"><span>index.php</span><span>form.html.php</span><span>dzieki.html.php</span><span>error.html.php</span></div></a>
+    </div>
+
+    <p class="section-title"><span class="num">12</span> Cookies i Sesje</p>
+    <div class="grid s12">
+        <a href="15_cookies/1_cookie.php" class="card"><h3>setcookie()</h3><p>Trzy ciasteczka: nazwa, id, email. Odczyt: $_COOKIE.</p><div class="file">1_cookie.php</div></a>
+        <a href="15_cookies/2_cookie.php" class="card"><h3>Cookie + redirect</h3><p>header('Location: ...') po ustawieniu cookie.</p><div class="file">2_cookie.php</div></a>
+        <a href="15_cookies/3_cookie.php" class="card"><h3>Cookie z formularza</h3><p>Imię → cookie → powitanie po odświeżeniu.</p><div class="file">3_cookie.php</div></a>
+        <a href="15_cookies/4_cookies_licznik.php" class="card"><h3>Licznik (cookie)</h3><p>Cookie liczy wejścia. Odśwież → rośnie.</p><div class="file">4_cookies_licznik.php</div></a>
+        <a href="16_sesje/4_sesja_licznik.php" class="card"><h3>Licznik (sesja)</h3><p>session_start(), $_SESSION. Porównaj z cookie!</p><div class="file">4_sesja_licznik.php</div></a>
+        <a href="16_sesje/5_sesje.php" class="card"><h3>Sesja — tablica liczb</h3><p>Dodawanie liczb do $_SESSION['tablica'].</p><div class="file">5_sesje.php</div></a>
+        <a href="16_sesje/login.php" class="card"><h3>Login / Logout</h3><p>Logowanie: define() + $_SESSION['logged']. Wylogowanie: session_destroy().</p><div class="multi"><span>login.php</span><span>logout.php</span></div></a>
+    </div>
+
+    <p class="section-title"><span class="num">13</span> Programowanie obiektowe (OOP)</p>
+    <div class="grid s1">
+        <a href="17_klasy/1_definicja_klasy.php" class="card"><h3>Definicja klasy</h3><p>Pola, metody, new, operator -&gt;.</p><div class="file">1_definicja_klasy.php</div></a>
+        <a href="17_klasy/2_konstruktor.php" class="card"><h3>Konstruktor __construct</h3><p>Automatyczne wywołanie przy new.</p><div class="file">2_konstruktor.php</div></a>
+        <a href="17_klasy/3_this.php" class="card"><h3>$this</h3><p>Referencja do obiektu wewnątrz metody. Getter.</p><div class="file">3_this.php</div></a>
+        <a href="17_klasy/4_public_private.php" class="card"><h3>public / private / protected</h3><p>Enkapsulacja. Setter i getter dla pól prywatnych.</p><div class="file">4_public_private.php</div></a>
+        <a href="17_klasy/5_dziedziczenie.php" class="card"><h3>Dziedziczenie (extends)</h3><p>Deanery extends Students. parent:: i $this-&gt;.</p><div class="file">5_dziedziczenie.php</div></a>
+        <a href="17_klasy/6_1_zadanie.php" class="card"><h3>Zadanie: klasa Osoba</h3><p>setFullName(), getFullName(). Dwa obiekty.</p><div class="file">6_1_zadanie.php</div></a>
+        <a href="17_klasy/6_2_zadanie.php" class="card"><h3>Zadanie: klasa Dodawanie</h3><p>pobierz($a,$b), suma(). Obiekty niezależne.</p><div class="file">6_2_zadanie.php</div></a>
+    </div>
+
+    <p class="section-title"><span class="num">14</span> Baza danych (mysqli)</p>
+    <div class="grid s4">
+        <a href="18_baza/createtable.php" class="card"><h3>CREATE TABLE</h3><p>Tworzenie tabeli. Połączenie w dbc.php (mysqli).</p><div class="multi"><span>createtable.php</span><span>dbc.php</span></div></a>
+        <a href="18_baza/insert.php" class="card"><h3>INSERT (prepared)</h3><p>prepare() + bind_param(). Formularz → bezpieczny zapis.</p><div class="multi"><span>insert.php</span><span>form.html.php</span></div></a>
+        <a href="18_baza/wypisz.php" class="card"><h3>SELECT + fetch</h3><p>fetch_array(MYSQLI_ASSOC) w pętli while.</p><div class="file">wypisz.php</div></a>
+    </div>
+
+    <div class="tasks" style="margin-top: 40px;">
+        <h3>📝 Zestawy zadań</h3>
+        <ol>
+            <li><strong>Zestaw 1</strong> — pole/obwód koła, brutto/netto, Celsjusz↔Fahrenheit, odległość 3D, zamiana zmiennych</li>
+            <li><strong>Zestaw 2</strong> — max z 3 liczb, trójkąt z odcinków, g(x,y), porównanie dat, równanie liniowe/kwadratowe, kalkulator, przecięcie prostokątów</li>
+        </ol>
+    </div>
+
+    <div style="margin-top: 30px; font-size: 0.8rem;">
+        <a href="/labs.html" style="color: #0ea5e9;">← Laboratoria</a> &nbsp;|&nbsp;
+        <a href="/wyklad3.html" style="color: #0ea5e9;">📖 Ćwiczenia HTML/CSS</a> &nbsp;|&nbsp;
+        <a href="/" style="color: #0ea5e9;">📢 Tablica ogłoszeń</a>
+    </div>
+</div>
+</body>
+</html>
