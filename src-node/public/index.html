@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js + Express — Przykłady</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { font-size: 2rem; margin-bottom: 4px; }
+        .sub { color: #94a3b8; margin-bottom: 24px; }
+        .badge { display: inline-block; background: #10b981; color: white; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .card { background: #1e293b; border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; border-left: 3px solid #10b981; }
+        .card h2 { font-size: 1.1rem; color: #f1f5f9; margin-bottom: 8px; }
+        .card p { color: #94a3b8; font-size: 0.85rem; margin-bottom: 10px; line-height: 1.5; }
+        .endpoints { list-style: none; }
+        .endpoints li { font-family: monospace; font-size: 0.8rem; padding: 4px 0; }
+        .endpoints .method { display: inline-block; width: 50px; font-weight: 700; }
+        .get { color: #10b981; }
+        .post { color: #f59e0b; }
+        .del { color: #ef4444; }
+        a { color: #38bdf8; }
+        .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #334155; border-radius: 8px; overflow: hidden; margin: 16px 0; font-size: 0.8rem; }
+        .compare > div { background: #1e293b; padding: 10px 14px; }
+        .compare .head { background: #334155; font-weight: 700; color: #94a3b8; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; }
+        code { background: #334155; padding: 2px 6px; border-radius: 3px; font-size: 0.8rem; color: #10b981; }
+        #output { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 16px; font-family: monospace; font-size: 0.8rem; min-height: 60px; white-space: pre-wrap; margin-top: 12px; color: #94a3b8; }
+        .btn { display: inline-block; padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: none; margin: 3px; font-family: monospace; }
+        .btn-get { background: #10b98130; color: #10b981; }
+        .btn-post { background: #f59e0b30; color: #f59e0b; }
+        .btn-del { background: #ef444430; color: #ef4444; }
+        .btn:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="badge">Node.js + Express</div>
+    <h1>Serwer Node.js — 5 zadań</h1>
+    <p class="sub">localhost:3000 — porównanie z PHP (localhost:8000)</p>
+
+    <!-- ZAD 1 -->
+    <div class="card">
+        <h2>Zadanie 1: Hello World + Data</h2>
+        <p>Odpowiednik <code>2_echo.php</code> + <code>3_Date.php</code>. Serwer zwraca JSON z powitaniem.</p>
+        <ul class="endpoints">
+            <li><span class="method get">GET</span> <a href="/api/hello">/api/hello</a></li>
+            <li><span class="method get">GET</span> <a href="/api/hello/Jan">/api/hello/Jan</a> — dynamiczny segment URL</li>
+        </ul>
+    </div>
+
+    <!-- ZAD 2 -->
+    <div class="card">
+        <h2>Zadanie 2: Parametry GET (query string)</h2>
+        <p>Odpowiednik <code>$_GET['promien']</code> i <code>8_1_dane_do_programu.php</code>.</p>
+        <ul class="endpoints">
+            <li><span class="method get">GET</span> <a href="/api/oblicz?promien=7">/api/oblicz?promien=7</a></li>
+            <li><span class="method get">GET</span> <a href="/api/bmi?waga=80&wzrost=180">/api/bmi?waga=80&wzrost=180</a></li>
+            <li><span class="method get">GET</span> <a href="/api/temperatura?celsius=100">/api/temperatura?celsius=100</a></li>
+            <li><span class="method get">GET</span> <a href="/api/temperatura?fahrenheit=212">/api/temperatura?fahrenheit=212</a></li>
+        </ul>
+    </div>
+
+    <!-- ZAD 3 -->
+    <div class="card">
+        <h2>Zadanie 3: POST — Zamówienie (JSON)</h2>
+        <p>Odpowiednik <code>zamowienie.php</code>. Wysyłamy JSON, dostajemy JSON.</p>
+        <ul class="endpoints">
+            <li><span class="method post">POST</span> /api/zamowienie — body: <code>{"opony":4, "olej":2, "swiece":8}</code></li>
+        </ul>
+        <button class="btn btn-post" onclick="testZamowienie()">▶ Wyślij zamówienie</button>
+    </div>
+
+    <!-- ZAD 4 -->
+    <div class="card">
+        <h2>Zadanie 4: REST API — CRUD na produktach (pamięć)</h2>
+        <p>Odpowiednik <code>lab4/index.php</code> ale jako pełne REST API. Dane żyją w pamięci Node.js!</p>
+        <ul class="endpoints">
+            <li><span class="method get">GET</span> <a href="/api/produkty">/api/produkty</a></li>
+            <li><span class="method get">GET</span> <a href="/api/produkty?category=elektronika">/api/produkty?category=elektronika</a></li>
+            <li><span class="method get">GET</span> <a href="/api/produkty?search=laptop&sort=price_asc">/api/produkty?search=laptop&sort=price_asc</a></li>
+            <li><span class="method get">GET</span> <a href="/api/produkty/1">/api/produkty/1</a></li>
+            <li><span class="method post">POST</span> /api/produkty — body: <code>{"name":"Tablet","price":2199,"category":"elektronika"}</code></li>
+            <li><span class="method del">DEL</span> /api/produkty/1</li>
+        </ul>
+        <button class="btn btn-post" onclick="testDodajProdukt()">▶ Dodaj produkt</button>
+        <button class="btn btn-del" onclick="testUsunProdukt()">▶ Usuń produkt #6</button>
+    </div>
+
+    <!-- ZAD 5 -->
+    <div class="card">
+        <h2>Zadanie 5: MySQL — ten sam backend, inna technologia</h2>
+        <p>Odpowiednik <code>lab5/index.php</code> (PDO). Node.js łączy się z tą samą bazą MySQL co PHP!</p>
+        <ul class="endpoints">
+            <li><span class="method get">GET</span> <a href="/api/produkty-db">/api/produkty-db</a></li>
+            <li><span class="method get">GET</span> <a href="/api/produkty-db?category=peryferia">/api/produkty-db?category=peryferia</a></li>
+            <li><span class="method post">POST</span> /api/produkty-db — body: <code>{"name":"Router","price":299,"category":"elektronika"}</code></li>
+            <li><span class="method del">DEL</span> /api/produkty-db/:id</li>
+        </ul>
+        <button class="btn btn-get" onclick="testBaza()">▶ Pobierz z bazy</button>
+        <button class="btn btn-post" onclick="testDodajDoBazy()">▶ Dodaj do bazy</button>
+    </div>
+
+    <!-- LIVE OUTPUT -->
+    <h3 style="margin-top: 24px; font-size: 0.9rem; color: #94a3b8;">📡 Wynik żądania:</h3>
+    <div id="output">Kliknij dowolny przycisk ▶ powyżej...</div>
+
+    <!-- PHP vs NODE -->
+    <h3 style="margin-top: 32px; font-size: 0.9rem; color: #94a3b8;">🔄 PHP vs Node.js — porównanie składni</h3>
+    <div class="compare">
+        <div class="head">PHP</div><div class="head">Node.js (Express)</div>
+        <div><code>$_GET['promien']</code></div><div><code>req.query.promien</code></div>
+        <div><code>$_POST['imie']</code></div><div><code>req.body.imie</code></div>
+        <div><code>echo json_encode($arr)</code></div><div><code>res.json(arr)</code></div>
+        <div><code>$pdo = new PDO(...)</code></div><div><code>mysql.createPool(...)</code></div>
+        <div><code>$stmt->execute([':id'=>$id])</code></div><div><code>await pool.query(sql, [id])</code></div>
+        <div><code>header('Location: /')</code></div><div><code>res.redirect('/')</code></div>
+        <div><code>http_response_code(404)</code></div><div><code>res.status(404)</code></div>
+        <div><code>Każdy request = nowy proces</code></div><div><code>Event loop = 1 proces, wiele req.</code></div>
+    </div>
+
+    <p style="margin-top: 24px; font-size: 0.8rem; color: #64748b;">
+        <a href="http://localhost:8000/labs.html">← Powrót do laboratoriów (PHP)</a> |
+        <a href="http://localhost:8000/examplesphp/">Przykłady PHP</a>
+    </p>
+</div>
+
+<script>
+const out = document.getElementById('output');
+
+async function doFetch(method, url, body = null) {
+    out.textContent = `${method} ${url}\nŁadowanie...`;
+    try {
+        const opts = { method, headers: { 'Content-Type': 'application/json' } };
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(url, opts);
+        const data = await res.json();
+        out.textContent = `${method} ${url} → ${res.status}\n\n${JSON.stringify(data, null, 2)}`;
+    } catch (e) {
+        out.textContent = `❌ Błąd: ${e.message}`;
+    }
+}
+
+function testZamowienie() { doFetch('POST', '/api/zamowienie', { opony: 4, olej: 2, swiece: 8, adres: "ul. Kaliskiego 2, Warszawa" }); }
+function testDodajProdukt() { doFetch('POST', '/api/produkty', { name: "Tablet Samsung", price: 2199, category: "elektronika", in_stock: 5 }); }
+function testUsunProdukt() { doFetch('DELETE', '/api/produkty/6'); }
+function testBaza() { doFetch('GET', '/api/produkty-db'); }
+function testDodajDoBazy() { doFetch('POST', '/api/produkty-db', { name: "Router TP-Link", price: 299, category: "elektronika", in_stock: 20 }); }
+</script>
+</body>
+</html>

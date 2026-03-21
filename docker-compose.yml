@@ -45,7 +45,7 @@ services:
       - ./src-node:/app
     ports:
       - "3000:3000"
-    command: tail -f /dev/null
+    command: sh -c "npm install && npm start"
     depends_on:
       - db
 
